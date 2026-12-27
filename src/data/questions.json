@@ -1,0 +1,138 @@
+[
+  {
+    "id": 1,
+    "principle": "1. Human welfare: Safety first",
+    "question": "Has the panel tested the tool with the kinds of prompts students might use, and found it cannot show harmful or inappropriate content?",
+    "safe_answer": "yes",
+    "advice": "Test it before approval. If it can produce unsafe content, approve it only for teacher-led demos, or reject it. Record the test and the outcome in the AI register.",
+    "critical": true
+  },
+  {
+    "id": 2,
+    "principle": "1. Human welfare: Safety first",
+    "question": "Does the tool avoid monitoring or profiling students' behaviour, emotions or thinking?",
+    "safe_answer": "yes",
+    "advice": "The policy rules out AI surveillance of children, and the EU AI Act bans emotion recognition in schools. Any analysis of student work or recordings needs a published impact assessment and parental consent first. Record which features are switched off.",
+    "critical": true
+  },
+  {
+    "id": 3,
+    "principle": "1. Human welfare: Safety first",
+    "question": "Will students still do the thinking and creating, with the AI supporting rather than replacing them?",
+    "safe_answer": "yes",
+    "advice": "Agree whether a non-AI activity would teach this just as well, and approve AI only where it adds something to learning. Record the intended use.",
+    "critical": false
+  },
+  {
+    "id": 4,
+    "principle": "2. Privacy and consent",
+    "question": "Has the tool been added to the school's AI register, with a named owner?",
+    "safe_answer": "yes",
+    "advice": "No personal student data goes into a tool that isn't on the register. Add it with its owner, purpose and approved year groups before anyone uses it with students.",
+    "critical": false
+  },
+  {
+    "id": 5,
+    "principle": "2. Privacy and consent",
+    "question": "Is the tool's minimum age at or below the students' age, and is there parental consent for any students under 14?",
+    "safe_answer": "yes",
+    "advice": "In Cyprus, children under 14 need parental consent for online services, and no one goes below a tool's minimum age. Record the approved age range, and limit younger year groups to teacher-led demos.",
+    "critical": true
+  },
+  {
+    "id": 6,
+    "principle": "2. Privacy and consent",
+    "question": "Does the tool collect only the minimum data it needs, and store it securely under GDPR?",
+    "safe_answer": "yes",
+    "advice": "Check the privacy policy and data processing agreement, including where data is stored. Prefer set-ups without student names, photos or accounts. Record who checked this and what they found.",
+    "critical": true
+  },
+  {
+    "id": 7,
+    "principle": "2. Privacy and consent",
+    "question": "Will the tool work without recording or transcribing anyone who hasn't agreed?",
+    "safe_answer": "yes",
+    "advice": "AI note-takers, phones and smart glasses need permission, and any recording is announced at the start and needs everyone's agreement. Record any recording features and the conditions for using them.",
+    "critical": true
+  },
+  {
+    "id": 8,
+    "principle": "3. Trust",
+    "question": "Could the panel explain to a parent, in plain words, why the school is using this tool and how it helps learning?",
+    "safe_answer": "yes",
+    "advice": "Agree the learning goal first, then check the tool supports it. Write the plain-language explanation into the register so it can be shared with families.",
+    "critical": false
+  },
+  {
+    "id": 9,
+    "principle": "3. Trust",
+    "question": "Is there a plan for students to check the AI's answers and say when AI helped with their work?",
+    "safe_answer": "yes",
+    "advice": "AI can sound confident and still be wrong. Make a fact-checking step and an AI-use note part of the approved way of using the tool, and record them.",
+    "critical": false
+  },
+  {
+    "id": 10,
+    "principle": "3. Trust",
+    "question": "Will teachers have the training and support they need to use the tool well and ethically?",
+    "safe_answer": "yes",
+    "advice": "Plan short training before roll-out and name a go-to colleague for questions. Record the training plan and the support contact.",
+    "critical": false
+  },
+  {
+    "id": 11,
+    "principle": "4. Accountability",
+    "question": "Will a named teacher review and sign off any grade, decision or report the tool helps with?",
+    "safe_answer": "yes",
+    "advice": "AI can suggest, but a person decides. Make teacher sign-off a condition of approval, and record who signs off for each use.",
+    "critical": false
+  },
+  {
+    "id": 12,
+    "principle": "4. Accountability",
+    "question": "Can staff override or ignore the tool's recommendations, and record why?",
+    "safe_answer": "yes",
+    "advice": "Any qualified member of staff can override an AI recommendation without penalty. If the tool doesn't allow this, don't approve it for decisions about students. Record how overrides are logged.",
+    "critical": false
+  },
+  {
+    "id": 13,
+    "principle": "4. Accountability",
+    "question": "If this is an app built with AI that stores student data, have the safeguarding and data protection leads approved it?",
+    "safe_answer": "yes",
+    "advice": "AI-built apps can look finished but hide security gaps. Both leads sign off before it is shared with students. If it stores no student data, answer yes. Record both sign-offs.",
+    "critical": false
+  },
+  {
+    "id": 14,
+    "principle": "5. Freedom from bias",
+    "question": "Has the panel checked that the tool works fairly for all learners, including those with additional needs or learning in another language?",
+    "safe_answer": "yes",
+    "advice": "Test it with examples that reflect your students, with the SEN and EAL coordinators involved. Reject tools that sort or label students. Record the findings for the yearly bias review.",
+    "critical": false
+  },
+  {
+    "id": 15,
+    "principle": "5. Freedom from bias",
+    "question": "Can students question or challenge the tool's output if it doesn't match their experience?",
+    "safe_answer": "yes",
+    "advice": "Students must know they can disagree with the AI and that their teacher will listen. Record the appeal route and share it with the student advisory panel.",
+    "critical": false
+  },
+  {
+    "id": 16,
+    "principle": "Governance check",
+    "question": "Is it clear who is responsible if the tool gets something wrong about a student?",
+    "safe_answer": "yes",
+    "advice": "Responsibility sits with the AI lead and the teacher who signed the decision. If the panel can't name them, the tool isn't ready. Record the names in the register.",
+    "critical": false
+  },
+  {
+    "id": 17,
+    "principle": "Governance check",
+    "question": "Is there a guarantee that data collected for learning will never be repurposed for behavioural profiling?",
+    "safe_answer": "yes",
+    "advice": "Look for this in the contract or data processing agreement. If it isn't there, ask the provider to add it, or don't use the tool with student data. Record the clause.",
+    "critical": true
+  }
+]
