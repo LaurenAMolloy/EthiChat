@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LeafDecoration } from "@/components/layout/LeafDecoration";
 import { PageShell } from "@/components/layout/PageShell";
 import { Intro } from "@/components/review/Intro";
 import { StartReviewForm } from "@/components/review/StartReviewForm";
@@ -8,6 +9,7 @@ import { cn } from "@/lib/utils";
 export default function Home() {
   return (
     <PageShell
+      decoration={<LeafDecoration />}
       headerContent={
         <Link
           href="/register"
