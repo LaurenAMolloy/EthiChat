@@ -9,6 +9,7 @@ This web app is being developed with the help of Claude (Anthropic, 2026), a gen
 | 27 Dec 2026 | Claude | Converted the questions to JSON (made for an earlier version of the project and reused here as `src/data/questions.json`) | Provided the brief, questions and rules; reviewed the output |
 | 28 Dec 2026 | Claude Code (Opus 5.6) | Removed the Next.js starter content, styles, fonts and images; ran the type, lint and build checks; made the first project commit; updated the feature notes; drafted this declaration | Gave each instruction; decided to start fresh from an earlier version; pushed the code to GitHub |
 | 28 Dec 2026 | Claude Code (Opus 5.6) | Planned and built the theme: fonts, shadcn/ui set-up, colours, background gradient and "Coming soon" page; measured colour contrast; updated the project notes | Provided the design, colours and fonts; approved the plan, the new packages and each step |
+| 28 Dec 2026 | Claude Code (Opus 5.6) | Planned and built the static start screen: header, footer, intro, form and leaves; checked layout, keyboard use and contrast; suggested darker field outlines for accessibility | Provided the design and wording; approved the plan and each step; chose the darker outlines |
 
 ## Reference
 
