@@ -13,7 +13,7 @@ The "Start a review" page from the design, on desktop and mobile. You can type i
 - [x] Header: leaf logo and a "View the AI register" link
 - [x] Footer: policy reference and AI credit
 - [x] Placeholder page at `/register`, so the header link works
-- [ ] Intro: heading, text, value chips and red lines note, with the number of questions and red lines counted from `questions.json`
+- [x] Intro: heading, text, value chips and red lines note, with the number of questions and red lines counted from `questions.json`
 - [ ] Form: tool name, what it will be used for, reviewed by (role), the "no student names" note and the "Start review" button
 - [ ] Leaf decoration, hidden from screen readers and clear of the text on small screens
 - [ ] Two columns from 1024px, stacked below that

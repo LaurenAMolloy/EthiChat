@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
+import { Intro } from "@/components/review/Intro";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -18,8 +19,9 @@ export default function Home() {
         </Link>
       }
     >
-      <h1 className="text-5xl sm:text-6xl">EthiChat</h1>
-      <p className="mt-3 text-lg text-muted-foreground">Coming soon</p>
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.17fr]">
+        <Intro />
+      </div>
     </PageShell>
   );
 }
