@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { Intro } from "@/components/review/Intro";
+import { StartReviewForm } from "@/components/review/StartReviewForm";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,7 @@ export default function Home() {
     >
       <div className="grid gap-12 lg:grid-cols-[1fr_1.17fr]">
         <Intro />
+        <StartReviewForm />
       </div>
     </PageShell>
   );

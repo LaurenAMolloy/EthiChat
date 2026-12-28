@@ -403,7 +403,7 @@ Defined in `src/app/globals.css`. Shared names follow shadcn/ui, so `muted` is a
   --popover: #ffffff;
   --popover-foreground: #3b2a5c;
   --border: #e4d8f8;
-  --input: #e4d8f8;
+  --input: #9480c0; /* field outlines: at least 3:1 contrast (WCAG 1.4.11) */
   --ring: #5b3fa6; /* keyboard focus outline */
 
   /* Buttons, links and soft lilac areas */
