@@ -391,33 +391,53 @@ Use these exported screenshots as the reference. It does not have to be pixel-ex
 
 ### Colours (CSS Variables)
 
+Defined in `src/app/globals.css`. Shared names follow shadcn/ui, so `muted` is a soft background and `muted-foreground` is secondary text. Use them as Tailwind classes, e.g. `bg-primary`, `text-ink`.
+
 ```css
 :root {
-  /* Base */
-  --color-background: #f6f1fc;   /* lilac ground */
-  --color-surface: #ffffff;      /* cards (use at 86-94% opacity) */
-  --color-ink: #2e2050;          /* headings */
-  --color-text: #3b2a5c;         /* body */
-  --color-muted: #6a5c82;        /* secondary text */
-  --color-border: #e4d8f8;
+  /* Page and cards */
+  --background: #f6f1fc; /* lilac ground */
+  --foreground: #3b2a5c; /* body text */
+  --card: #ffffff; /* use at 86-94% opacity, e.g. bg-card/90 */
+  --card-foreground: #3b2a5c;
+  --popover: #ffffff;
+  --popover-foreground: #3b2a5c;
+  --border: #e4d8f8;
+  --input: #e4d8f8;
+  --ring: #5b3fa6; /* keyboard focus outline */
 
-  /* Brand */
-  --color-primary: #5b3fa6;      /* buttons, links */
-  --color-primary-soft: #efe7fc; /* value chips, advice box */
-  --color-sunrise: #ffe3b8;      /* gradient start */
-  --color-blush: #fbe6f1;        /* gradient middle */
-  --color-leaf: #9cc48e;         /* botanical decoration */
-  --color-leaf-light: #b7d6a6;
-  --color-lilac-leaf: #d9c9f7;
+  /* Buttons, links and soft lilac areas */
+  --primary: #5b3fa6;
+  --primary-foreground: #ffffff;
+  --secondary: #efe7fc;
+  --secondary-foreground: #5b3fa6;
+  --accent: #efe7fc;
+  --accent-foreground: #5b3fa6;
+  --muted: #efe7fc;
+  --muted-foreground: #6a5c82; /* secondary text */
+  --destructive: #8e3020;
+
+  /* Headings, gradient and leaves */
+  --ink: #2e2050;
+  --sunrise: #ffe3b8;
+  --blush: #fbe6f1;
+  --leaf: #9cc48e;
+  --leaf-light: #b7d6a6;
+  --lilac-leaf: #d9c9f7;
 
   /* Answers and verdicts */
-  --color-yes-bg: #e3f1de;    --color-yes: #2c5e32;
-  --color-unsure-bg: #fcefd6; --color-unsure: #7a500c;
-  --color-no-bg: #fbe4de;     --color-no: #8e3020;
+  --yes: #2c5e32;
+  --yes-bg: #e3f1de;
+  --unsure: #7a500c;
+  --unsure-bg: #fcefd6;
+  --no: #8e3020;
+  --no-bg: #fbe4de;
+
+  --radius: 0.625rem;
 }
 ```
 
-Background gradient: `radial-gradient(120% 80% at 100% 0%, var(--color-sunrise) 0%, var(--color-blush) 32%, var(--color-background) 62%)`
+Background gradient: `radial-gradient(120% 80% at 100% 0%, var(--sunrise) 0%, var(--blush) 32%, var(--background) 62%)`
 
 ### Typography
 

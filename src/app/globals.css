@@ -28,6 +28,18 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-ink: var(--ink);
+  --color-sunrise: var(--sunrise);
+  --color-blush: var(--blush);
+  --color-leaf: var(--leaf);
+  --color-leaf-light: var(--leaf-light);
+  --color-lilac-leaf: var(--lilac-leaf);
+  --color-yes: var(--yes);
+  --color-yes-bg: var(--yes-bg);
+  --color-unsure: var(--unsure);
+  --color-unsure-bg: var(--unsure-bg);
+  --color-no: var(--no);
+  --color-no-bg: var(--no-bg);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -43,6 +55,7 @@
   h3 {
     font-family: var(--font-fraunces);
     font-weight: 650;
+    color: var(--ink);
   }
 
   * {
@@ -50,7 +63,14 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply min-h-dvh bg-background text-foreground;
+    background-image: radial-gradient(
+      120% 80% at 100% 0%,
+      var(--sunrise) 0%,
+      var(--blush) 32%,
+      var(--background) 62%
+    );
+    background-repeat: no-repeat;
   }
 
   html {
@@ -58,24 +78,45 @@
   }
 }
 
+/* EthiChat colours. The names shadcn components expect come first, then our own. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* Page and cards */
+  --background: #f6f1fc; /* lilac ground */
+  --foreground: #3b2a5c; /* body text */
+  --card: #ffffff; /* use at 86-94% opacity, e.g. bg-card/90 */
+  --card-foreground: #3b2a5c;
+  --popover: #ffffff;
+  --popover-foreground: #3b2a5c;
+  --border: #e4d8f8;
+  --input: #e4d8f8;
+  --ring: #5b3fa6; /* keyboard focus outline */
+
+  /* Buttons, links and soft lilac areas */
+  --primary: #5b3fa6;
+  --primary-foreground: #ffffff;
+  --secondary: #efe7fc;
+  --secondary-foreground: #5b3fa6;
+  --accent: #efe7fc;
+  --accent-foreground: #5b3fa6;
+  --muted: #efe7fc;
+  --muted-foreground: #6a5c82; /* secondary text */
+  --destructive: #8e3020;
+
+  /* Headings, gradient and leaves */
+  --ink: #2e2050;
+  --sunrise: #ffe3b8;
+  --blush: #fbe6f1;
+  --leaf: #9cc48e;
+  --leaf-light: #b7d6a6;
+  --lilac-leaf: #d9c9f7;
+
+  /* Answers and verdicts */
+  --yes: #2c5e32;
+  --yes-bg: #e3f1de;
+  --unsure: #7a500c;
+  --unsure-bg: #fcefd6;
+  --no: #8e3020;
+  --no-bg: #fbe4de;
+
   --radius: 0.625rem;
 }
