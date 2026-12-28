@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Panel } from "@/components/layout/Panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,10 +11,7 @@ const labelStyles = "mb-2 text-[0.9375rem] font-semibold text-ink";
 
 export function StartReviewForm() {
   return (
-    <section
-      aria-labelledby="start-review-heading"
-      className="rounded-[2rem] border bg-card/94 p-6 shadow-xl shadow-primary/10 sm:p-9"
-    >
+    <Panel aria-labelledby="start-review-heading">
       <h2 id="start-review-heading" className="text-[1.625rem]">
         Start a review
       </h2>
@@ -68,6 +66,6 @@ export function StartReviewForm() {
           <ArrowRight aria-hidden="true" />
         </Button>
       </form>
-    </section>
+    </Panel>
   );
 }

@@ -1,42 +1,43 @@
 # Current Feature
 
-## Feature: Start screen (static)
+## Feature: Question screen
 
-**Status:** Complete
+**Status:** In progress
 
 ### Goal
 
-The "Start a review" page from the design, on desktop and mobile. You can type in the form, but nothing is saved yet.
+Fill in the start form, then answer the 17 questions one at a time. No verdict yet.
 
 ### Requirements
 
-- [x] Header: leaf logo and a "View the AI register" link
-- [x] Footer: policy reference and AI credit
-- [x] Placeholder page at `/register`, so the header link works
-- [x] Intro: heading, text, value chips and red lines note, with the number of questions and red lines counted from `questions.json`
-- [x] Form: tool name, what it will be used for, reviewed by (role), the "no student names" note and the "Start review" button
-- [x] Leaf decoration, hidden from screen readers and clear of the text on small screens
-- [x] Two columns from 1024px, stacked below that
-- [x] Works with the keyboard
-- [x] `npm run lint` and `npm run build` pass
+- [x] `/review` shows one question at a time, with its value name, a "Red line" tag, and Back and Next buttons
+- [x] A question can be skipped and come back to
+- [x] "Results coming soon" message after the last question
+- [ ] Yes, No and Not sure as radio buttons, in the theme's answer colours
+- [ ] Advice opens by itself on No or Not sure; "Why does this matter?" opens it at any time
+- [ ] Progress bar with "Question 2 of 17 · 1 answered" and the group names
+- [ ] All three start form fields are required, and "Start review" opens `/review`
+- [ ] Tool name shown at the top of the question screen
+- [ ] Answers and tool details kept in `sessionStorage`, so a refresh doesn't lose them
+- [ ] Works with the keyboard and on a phone
+- [ ] `npm run lint` and `npm run build` pass
 
 ### Out of scope (later features)
 
-- "Start review" doing anything: it is connected when the question screen is built
-- The real AI register
-- Saving, database, sign-in
+- Verdict rules and the results screen
+- Saving to a database
 
 ### Notes
 
-- Design reference: `context/screenshots/1. Start a review@1x (1).png`
+- Design reference: `context/screenshots/2. Question@1x.png`
+- `sessionStorage` stays in the browser tab. Nothing is sent to a server.
 
 ---
 
 ## Up next
 
-1. Question screen with local state
-2. Verdict rules with tests
-3. Results screen
+1. Verdict rules with tests
+2. Results screen
 
 ---
 

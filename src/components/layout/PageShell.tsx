@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { cn } from "@/lib/utils";
 
 type PageShellProps = {
   /** Passed to the right-hand side of the header. */
   headerContent?: ReactNode;
   /** Artwork shown behind the page, such as leaves. */
   decoration?: ReactNode;
+  /** A narrower page, for screens with a single column. */
+  narrow?: boolean;
   children: ReactNode;
 };
 
@@ -14,6 +17,7 @@ type PageShellProps = {
 export function PageShell({
   headerContent,
   decoration,
+  narrow = false,
   children,
 }: PageShellProps) {
   return (
@@ -21,7 +25,12 @@ export function PageShell({
     // the background gradient.
     <div className="relative isolate">
       {decoration}
-      <div className="mx-auto flex min-h-dvh max-w-[70rem] flex-col gap-10 px-5 py-6 sm:px-10 sm:py-10">
+      <div
+        className={cn(
+          "mx-auto flex min-h-dvh flex-col gap-10 px-5 py-6 sm:px-10 sm:py-10",
+          narrow ? "max-w-[58.75rem]" : "max-w-[70rem]",
+        )}
+      >
         <Header>{headerContent}</Header>
         <main className="flex-1">{children}</main>
         <Footer />
