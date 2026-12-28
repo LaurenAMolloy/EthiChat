@@ -1,44 +1,42 @@
 # Current Feature
 
-## Feature: Project setup and theme
+## Feature: Start screen (static)
 
-**Status:** Complete
+**Status:** In progress
 
 ### Goal
 
-A fresh Next.js 16 project that runs, with the EthiChat look in place, so every later screen starts from the right colours and fonts. No screens or saving yet.
+The "Start a review" page from the design, on desktop and mobile. You can type in the form, but nothing is saved yet.
 
 ### Requirements
 
-- [x] Next.js 16 with TypeScript, App Router, `src/` folder, ESLint
-- [x] Tailwind CSS v4 set up
-- [x] shadcn/ui set up
-- [x] Theme colours from `project-overview.md` as CSS variables in `globals.css`, wired into Tailwind and shadcn
-- [x] Fraunces (headings) and Inter (body) loaded with `next/font/google`
-- [x] Background gradient on the page
-- [x] Remove the Next.js starter content, default styles, Geist fonts and starter SVGs
-- [x] Replace the Next.js starter page with a simple placeholder: the EthiChat logo text and "Coming soon"
-- [x] `AI-DECLARATION.md` created with the first log entry
-- [x] `npm run lint` and `npm run build` pass
+- [x] Header: leaf logo and a "View the AI register" link
+- [x] Footer: policy reference and AI credit
+- [x] Placeholder page at `/register`, so the header link works
+- [ ] Intro: heading, text, value chips and red lines note, with the number of questions and red lines counted from `questions.json`
+- [ ] Form: tool name, what it will be used for, reviewed by (role), the "no student names" note and the "Start review" button
+- [ ] Leaf decoration, hidden from screen readers and clear of the text on small screens
+- [ ] Two columns from 1024px, stacked below that
+- [ ] Works with the keyboard
+- [ ] `npm run lint` and `npm run build` pass
 
 ### Out of scope (later features)
 
-- Start, question and results screens
-- Database, Prisma, authentication
+- "Start review" doing anything: it is connected when the question screen is built
+- The real AI register
+- Saving, database, sign-in
 
 ### Notes
 
-- Design reference: `context/screenshots/` and https://claude.ai/artifact/4kosLBCVnH2joZg3GjG3Vz
-- Explain each setup step to Lauren as you go.
+- Design reference: `context/screenshots/1. Start a review@1x (1).png`
 
 ---
 
 ## Up next
 
-1. Start screen (static)
-2. Question screen with local state
-3. Verdict rules with tests
-4. Results screen
+1. Question screen with local state
+2. Verdict rules with tests
+3. Results screen
 
 ---
 
