@@ -64,7 +64,7 @@ EthiChat is Lauren Molloy's project for the AI and Ethics module of her MA in AI
 | 5. Freedom from bias   |     2     |     0     |
 | Governance check       |     2     |   1 (id 17) |
 
-Questions live in `src/data/questions.json` (see `context/data/questions.json`), not the database. Fields: `id`, `principle`, `question`, `safe_answer` ("yes" for all), `advice`, `critical`.
+Questions live in `src/data/questions.json`, not the database. Fields: `id`, `principle`, `question`, `safe_answer` ("yes" for all), `advice`, `critical`.
 
 ### B. Verdict Rules
 
@@ -478,8 +478,7 @@ Load with `next/font/google`.
 ```
 ethichat/
 ├── context/                  # these planning files
-│   ├── screenshots/
-│   └── data/questions.json
+│   └── screenshots/
 ├── prisma/
 │   ├── schema.prisma
 │   └── migrations/
