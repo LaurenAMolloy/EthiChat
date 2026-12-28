@@ -13,7 +13,7 @@ Fill in the start form, then answer the 17 questions one at a time. No verdict y
 - [x] `/review` shows one question at a time, with its value name, a "Red line" tag, and Back and Next buttons
 - [x] A question can be skipped and come back to
 - [x] "Results coming soon" message after the last question
-- [ ] Yes, No and Not sure as radio buttons, in the theme's answer colours
+- [x] Yes, No and Not sure as radio buttons, in the theme's answer colours
 - [ ] Advice opens by itself on No or Not sure; "Why does this matter?" opens it at any time
 - [ ] Progress bar with "Question 2 of 17 · 1 answered" and the group names
 - [ ] All three start form fields are required, and "Start review" opens `/review`

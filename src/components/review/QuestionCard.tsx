@@ -1,10 +1,15 @@
 import type { Ref } from "react";
 import { Panel } from "@/components/layout/Panel";
 import { Button } from "@/components/ui/button";
+import type { Answer } from "@/types/answer";
 import type { Question } from "@/types/question";
+import { AnswerButtons } from "./AnswerButtons";
 
 type QuestionCardProps = {
   question: Question;
+  /** Undefined until the question is answered. */
+  answer?: Answer;
+  onAnswer: (answer: Answer) => void;
   headingRef: Ref<HTMLHeadingElement>;
   /** Left out on the first question, where there is nothing to go back to. */
   onBack?: () => void;
@@ -14,6 +19,8 @@ type QuestionCardProps = {
 
 export function QuestionCard({
   question,
+  answer,
+  onAnswer,
   headingRef,
   onBack,
   onNext,
@@ -40,6 +47,12 @@ export function QuestionCard({
       >
         {question.question}
       </h1>
+      <AnswerButtons
+        key={question.id}
+        questionId={question.id}
+        answer={answer}
+        onAnswer={onAnswer}
+      />
       <div className="mt-8 flex flex-wrap justify-between gap-3 border-t pt-6">
         {onBack && (
           <Button
