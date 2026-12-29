@@ -4,6 +4,8 @@ import { Header } from "./Header";
 import { cn } from "@/lib/utils";
 
 type PageShellProps = {
+  /** Shown beside the leaf, in place of the word "EthiChat". */
+  headerTitle?: ReactNode;
   /** Passed to the right-hand side of the header. */
   headerContent?: ReactNode;
   /** Artwork shown behind the page, such as leaves. */
@@ -15,6 +17,7 @@ type PageShellProps = {
 
 /** The header, main content and footer, with the same margins on each page. */
 export function PageShell({
+  headerTitle,
   headerContent,
   decoration,
   narrow = false,
@@ -31,7 +34,7 @@ export function PageShell({
           narrow ? "max-w-[58.75rem]" : "max-w-[70rem]",
         )}
       >
-        <Header>{headerContent}</Header>
+        <Header title={headerTitle}>{headerContent}</Header>
         <main className="flex-1">{children}</main>
         <Footer />
       </div>

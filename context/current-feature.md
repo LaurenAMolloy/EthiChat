@@ -16,9 +16,9 @@ Fill in the start form, then answer the 17 questions one at a time. No verdict y
 - [x] Yes, No and Not sure as radio buttons, in the theme's answer colours
 - [x] Advice opens by itself on No or Not sure; "Why does this matter?" opens it at any time
 - [x] Progress bar with "Question 2 of 17 · 1 answered" and the group names
-- [ ] All three start form fields are required, and "Start review" opens `/review`
-- [ ] Tool name shown at the top of the question screen
-- [ ] Answers and tool details kept in `sessionStorage`, so a refresh doesn't lose them
+- [x] All three start form fields are required, and "Start review" opens `/review`
+- [x] Tool name shown at the top of the question screen
+- [x] Answers and tool details kept in `sessionStorage`, so a refresh doesn't lose them
 - [ ] Works with the keyboard and on a phone
 - [ ] `npm run lint` and `npm run build` pass
 

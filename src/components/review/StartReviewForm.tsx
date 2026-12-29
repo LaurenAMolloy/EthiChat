@@ -1,21 +1,63 @@
+"use client";
+
 import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import type { SubmitEvent } from "react";
 import { Panel } from "@/components/layout/Panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { saveReview } from "@/hooks/useReview";
 
 const fieldStyles =
   "rounded-2xl bg-background/40 px-4 text-base md:text-[0.9375rem]";
 const labelStyles = "mb-2 text-[0.9375rem] font-semibold text-ink";
 
+/**
+ * "required" stops empty fields, but lets a field of only spaces through. This
+ * trims the spaces, then asks the browser to check the form again.
+ */
+function trimAndCheck(event: SubmitEvent<HTMLFormElement>) {
+  const form = event.currentTarget;
+  for (const field of form.elements) {
+    if (
+      field instanceof HTMLInputElement ||
+      field instanceof HTMLTextAreaElement
+    ) {
+      field.value = field.value.trim();
+    }
+  }
+  if (!form.reportValidity()) {
+    event.preventDefault();
+  }
+}
+
 export function StartReviewForm() {
+  const router = useRouter();
+
+  function startReview(formData: FormData) {
+    saveReview({
+      startedAt: Date.now(),
+      toolName: String(formData.get("toolName")),
+      purpose: String(formData.get("purpose")),
+      reviewedByRole: String(formData.get("reviewedByRole")),
+      answers: {},
+      currentIndex: 0,
+    });
+    router.push("/review");
+  }
+
   return (
     <Panel aria-labelledby="start-review-heading">
       <h2 id="start-review-heading" className="text-[1.625rem]">
         Start a review
       </h2>
-      <form className="mt-4 space-y-4.5">
+      <form
+        action={startReview}
+        onSubmit={trimAndCheck}
+        className="mt-4 space-y-4.5"
+      >
         <div>
           <Label htmlFor="tool-name" className={labelStyles}>
             Tool name
@@ -23,6 +65,7 @@ export function StartReviewForm() {
           <Input
             id="tool-name"
             name="toolName"
+            required
             placeholder="e.g. a writing feedback tool"
             aria-describedby="privacy-note"
             className={`h-12 ${fieldStyles}`}
@@ -35,6 +78,7 @@ export function StartReviewForm() {
           <Textarea
             id="purpose"
             name="purpose"
+            required
             placeholder="e.g. Year 7 English, feedback on drafts"
             aria-describedby="privacy-note"
             className={`min-h-21 py-3 ${fieldStyles}`}
@@ -47,6 +91,7 @@ export function StartReviewForm() {
           <Input
             id="reviewed-by-role"
             name="reviewedByRole"
+            required
             placeholder="e.g. AI review panel"
             aria-describedby="privacy-note"
             className={`h-12 ${fieldStyles}`}
@@ -59,9 +104,7 @@ export function StartReviewForm() {
           Please don&apos;t enter student names or personal data. EthiChat only
           records information about the tool.
         </p>
-        {/* type="button" stops the browser submitting the form and reloading
-            the page. The question screen will connect this button. */}
-        <Button type="button" size="pill">
+        <Button type="submit" size="pill">
           Start review
           <ArrowRight aria-hidden="true" />
         </Button>
