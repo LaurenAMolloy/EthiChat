@@ -1,40 +1,35 @@
 # Current Feature
 
-## Feature: Results screen
+## Feature: GitHub Actions checks
 
-**Status:** Complete
+**Status:** In progress
 
 ### Goal
 
-After question 17, the panel sees the verdict and every answer, and can print it. This completes Phase 1.
+GitHub runs lint, tests and build on every pull request into `main`, so mistakes are found before they are merged. This is the first part of Phase 2.
 
 ### Requirements
 
-- [x] Verdict banner with the tool name, purpose, reviewer and date, in the verdict's colour
-- [x] Overview by value: how many questions are met for each human value and the governance check
-- [x] "Red lines not met" box, shown only if there are any
-- [x] "Review incomplete" lists the unanswered questions, with a link to each
-- [x] Every question and answer grouped by value, with advice under each concern
-- [x] "Change answers" and "Print result" buttons
-- [x] Print styles: no buttons or background artwork, sensible page breaks
-- [x] Works with the keyboard and on a phone, for all four verdicts
-- [x] `npm run lint`, `npm test` and `npm run build` pass
+- [x] Workflow in `.github/workflows/ci.yml`, with a comment explaining each part
+- [x] Uses the same main version of Node as the laptop, and can only read the code
+- [ ] A good change gets a green tick
+- [ ] A broken test gets a red cross
+- [ ] `main` only takes changes that pass, if the GitHub plan allows it
 
 ### Out of scope (later features)
 
-- "Save to register": Phase 5, once there is a database and sign-in
+- Database and automatic deployment: the next parts of Phase 2
 
 ### Notes
 
-- Design reference: `context/screenshots/3. Result@1x.png`
-- Question 16's advice now says "Record their roles in the register", not names, to match the GDPR rules in `project-spec.md`
+- No new packages, passwords or school data are needed
 
 ---
 
 ## Up next
 
-1. GitHub Actions checks
-2. Database: Neon and Prisma
+1. Database: Neon and Prisma
+2. Automatic deployment, with migrations
 
 ---
 

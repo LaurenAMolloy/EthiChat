@@ -1,0 +1,50 @@
+# Runs the project's checks on GitHub's computers for every pull request.
+
+# The name shown on the pull request
+name: Checks
+
+# When to run: a pull request into main is opened or updated
+on:
+  pull_request:
+    branches: [main]
+
+# The workflow can read the code but cannot change anything on GitHub
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, test and build
+    # A fresh Linux computer each time, so nothing depends on one laptop
+    runs-on: ubuntu-latest
+    # Stop if something gets stuck
+    timeout-minutes: 10
+
+    steps:
+      # Copy the pull request's code onto the fresh computer
+      - name: Download the code
+        uses: actions/checkout@v7
+
+      # The same main version as on Lauren's laptop; "cache" makes installs faster
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      # "npm ci" installs the exact versions listed in package-lock.json
+      - name: Install packages
+        run: npm ci
+
+      # If a step fails, the steps after it are skipped and the check goes red
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+        env:
+          # Next.js sends anonymous usage data by default; this turns it off here
+          NEXT_TELEMETRY_DISABLED: 1
