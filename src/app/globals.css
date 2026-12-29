@@ -50,6 +50,21 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* A leaf moving gently in the breeze, for "Getting ready…" on the start form. */
+@theme {
+  --animate-sway: sway 1.8s ease-in-out infinite;
+
+  @keyframes sway {
+    0%,
+    100% {
+      transform: rotate(-10deg);
+    }
+    50% {
+      transform: rotate(10deg);
+    }
+  }
+}
+
 /* The page gradient, mirrored: the question screen has its sunrise on the left. */
 @utility bg-sunrise-left {
   background: radial-gradient(

@@ -3,11 +3,13 @@
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { SubmitEvent } from "react";
+import { LeafIcon } from "@/components/layout/LeafIcon";
 import { Panel } from "@/components/layout/Panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useHydrated } from "@/hooks/useHydrated";
 import { saveReview } from "@/hooks/useReview";
 
 const fieldStyles =
@@ -35,6 +37,7 @@ function trimAndCheck(event: SubmitEvent<HTMLFormElement>) {
 
 export function StartReviewForm() {
   const router = useRouter();
+  const isReady = useHydrated();
 
   function startReview(formData: FormData) {
     saveReview({
@@ -104,9 +107,29 @@ export function StartReviewForm() {
           Please don&apos;t enter student names or personal data. EthiChat only
           records information about the tool.
         </p>
-        <Button type="submit" size="pill">
-          Start review
-          <ArrowRight aria-hidden="true" />
+        {/* On a slow connection the page shows before its JavaScript arrives,
+            so the button says it is getting ready instead of ignoring clicks. */}
+        <Button
+          type="submit"
+          size="pill"
+          disabled={!isReady}
+          className="min-w-52 disabled:bg-secondary disabled:text-secondary-foreground disabled:opacity-100"
+        >
+          {isReady ? (
+            <>
+              Start review
+              <ArrowRight aria-hidden="true" />
+            </>
+          ) : (
+            <>
+              <LeafIcon
+                className="size-5 origin-bottom-left motion-safe:animate-sway"
+                leafClassName="fill-leaf"
+                veinClassName="stroke-yes"
+              />
+              Getting ready…
+            </>
+          )}
         </Button>
       </form>
     </Panel>

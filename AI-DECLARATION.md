@@ -17,6 +17,7 @@ This web app is being developed with the help of Claude (Anthropic, 2026), a gen
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Planned the database; installed Prisma; wrote the first three tables, the connection code and a made-up example; ran the first migration on the development database | Approved the plan and packages; chose to add tables only as they are needed; set up Neon in Frankfurt; approved the SQL before it ran |
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Planned automatic deployment; wrote the workflow that updates the production database and the Vercel settings | Chose Vercel; approved the plan |
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Checked the project before it went online; tested the live site with made-up reviews; suggested and added a sentence explaining the register page | Put the website online with Vercel; checked that Speed Insights is off; approved the wording |
+| 29 Dec 2026 | Claude Code (Opus 5.6) | Explained Suspense and hydration; built and tested the "Getting ready…" leaf and the "Review another tool" button | Suggested both ideas after trying the live site; approved the plan |
 
 ## Reference
 
