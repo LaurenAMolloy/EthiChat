@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { parseReview } from "@/lib/review";
 import type { Review } from "@/types/review";
 
 // The review is kept in sessionStorage: it stays in this browser tab, survives
@@ -36,15 +37,16 @@ function readReview() {
 }
 
 /**
- * The saved review, or `null` if none has been started. It is `undefined`
- * while the page first loads, because the server can't see sessionStorage.
+ * The saved review, or `null` if none has been started or the saved one is
+ * damaged. It is `undefined` while the page first loads, because the server
+ * can't see sessionStorage.
  */
-export function useReview(): Review | null | undefined {
+export function useReview(questionCount: number): Review | null | undefined {
   const saved = useSyncExternalStore(
     subscribe,
     readReview,
     () => undefined,
   );
   // Storage only holds text, so turn it back into an object.
-  return typeof saved === "string" ? JSON.parse(saved) : saved;
+  return typeof saved === "string" ? parseReview(saved, questionCount) : saved;
 }
