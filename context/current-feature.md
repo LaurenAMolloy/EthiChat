@@ -15,7 +15,7 @@ When a pull request is merged into `main`, the website updates itself and any ne
 - [x] Production connection string saved in GitHub, for `main` only
 - [ ] `production` has the three tables and no example data
 - [ ] Website live on Vercel, and checked on a laptop and a phone (live at https://ethichat.vercel.app; laptop and phone-sized window checked, a real phone still to do)
-- [ ] A small change merged into `main` appears online by itself
+- [x] A small change merged into `main` appears online by itself (the register page sentence, 29 December)
 
 ### Out of scope (later features)
 
@@ -47,3 +47,4 @@ When a pull request is merged into `main`, the website updates itself and any ne
 - **2026-12-29:** GitHub Actions checks working: lint, tests and build run on every pull request into `main`. Seen to pass, to fail on a broken test, and to pass again.
 - **2026-12-29:** `Protect Main` rule turned on in GitHub: changes to `main` need a pull request and passing checks.
 - **2026-12-29:** Database done: Neon in Frankfurt, Prisma 7, the first migration (School, Review, RegisterEntry) and a made-up example, on the `development` branch only. No page uses it yet. The NextAuth tables come with sign-in, in Phase 4.
+- **2026-12-29:** Two small improvements after testing the live site: "Start review" shows a leaf and "Getting ready…" until the page's JavaScript has loaded (`useHydrated`), and the results end with "Review another tool". The next review still replaces the current one, so a note suggests printing first.
