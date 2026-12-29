@@ -1,0 +1,47 @@
+# Updates the production database after a merge into main.
+# Vercel publishes the website separately.
+
+name: Update production database
+
+# When to run: main changes, which only happens when a pull request is merged
+on:
+  push:
+    branches: [main]
+
+# The workflow can read the code but cannot change anything on GitHub
+permissions:
+  contents: read
+
+# Only one at a time, and never stop one halfway through
+concurrency:
+  group: production-database
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: Run migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The password is stored in this GitHub environment, which only main can use
+    environment: production
+
+    steps:
+      - name: Download the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      # "migrate deploy" runs only the migrations this database hasn't had yet.
+      # It never resets the database, and it doesn't add the example data.
+      - name: Run migrations
+        run: npx prisma migrate deploy
+        env:
+          # Only this step can see the password
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}

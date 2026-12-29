@@ -1,40 +1,38 @@
 # Current Feature
 
-## Feature: Database with Neon and Prisma
+## Feature: Automatic deployment
 
-**Status:** Complete
+**Status:** In progress
 
 ### Goal
 
-EthiChat has a working database with its first tables and one made-up example. No page reads or writes it yet, because saving comes after sign-in.
+When a pull request is merged into `main`, the website updates itself and any new migrations run on the `production` database. This completes Phase 2.
 
 ### Requirements
 
-- [x] Prisma 7 installed, with three tables in `prisma/schema.prisma`: School, Review and RegisterEntry
-- [x] `src/lib/prisma.ts` for connecting the app, and `.env.example` with blank values
-- [x] Neon project in an EU region, with a `development` branch
-- [x] First migration run on `development`, after Lauren approves the SQL
-- [x] Example review and register entry added and read back
-- [x] GitHub's checks pass without a database password
+- [x] `.github/workflows/migrate.yml` runs migrations after a merge into `main`
+- [x] `vercel.json` sets the server region to Frankfurt, and `package.json` sets Node 26
+- [ ] Production connection string saved in GitHub, for `main` only
+- [ ] `production` has the three tables and no example data
+- [ ] Website live on Vercel, and checked on a laptop and a phone
+- [ ] A small change merged into `main` appears online by itself
 
 ### Out of scope (later features)
 
-- Sign-in tables: Phase 4. Question sets and policy documents: Phase 6
-- The `production` branch stays empty until automatic deployment
+- A database password in Vercel: not needed until a page uses the database
 
 ### Notes
 
-- Tables are added only when a feature needs them, so there are fewer than in `project-spec.md`
-- Prisma stays on version 7, because its matching parts are not all on 8 yet
-- `npm install` also runs `prisma generate`, which writes the database code in `src/generated/`. After changing the schema, run `npx prisma generate`
-- `npx prisma db seed` adds the made-up example. It is safe to run again, but only on `development`
+- Prisma advises against running migrations inside Vercel's build, so GitHub Actions does it
+- Before sign-in (Phase 4), make the website wait for the migration. At the moment both start at the same time, which is safe only while no page uses the database
+- Vercel's Web Analytics stays off, to match the GDPR rules
 
 ---
 
 ## Up next
 
-1. Automatic deployment, with migrations
-2. Claude Code setup (Phase 3)
+1. Claude Code setup (Phase 3)
+2. Sign-in (Phase 4)
 
 ---
 
