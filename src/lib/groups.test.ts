@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import questionData from "@/data/questions.json";
 import type { Question } from "@/types/question";
-import { countAnswers, getValueName, groupQuestions } from "./groups";
+import {
+  countAnswers,
+  getGroupStatus,
+  getValueName,
+  groupQuestions,
+} from "./groups";
 
 const questions: Question[] = questionData;
 
@@ -38,5 +43,18 @@ describe("countAnswers", () => {
       redLinesNotMet: 1,
       unanswered: 1,
     });
+  });
+});
+
+describe("getGroupStatus", () => {
+  // Questions 1 and 2 are red lines; 3 is not.
+  it.each([
+    ["red-line", { 1: "no", 3: "no" }],
+    ["concerns", { 1: "yes", 3: "no" }],
+    ["unfinished", { 1: "yes", 2: "yes" }],
+    ["all-met", { 1: "yes", 2: "yes", 3: "yes" }],
+  ] as const)("gives %s, the most serious status", (expected, answers) => {
+    const counts = countAnswers(questions.slice(0, 3), answers);
+    expect(getGroupStatus(counts)).toBe(expected);
   });
 });

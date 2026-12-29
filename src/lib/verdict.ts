@@ -22,7 +22,11 @@ export function getVerdict(questions: Question[], answers: Answers): Verdict {
   if (concerns.some((question) => question.critical)) {
     return "not-yet";
   }
-  if (questions.some((question) => answers[question.id] === undefined)) {
+  // No questions means nothing has been checked, so it can't be "Go ahead".
+  if (
+    questions.length === 0 ||
+    questions.some((question) => answers[question.id] === undefined)
+  ) {
     return "incomplete";
   }
   if (concerns.length === 0) {

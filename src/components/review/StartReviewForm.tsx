@@ -2,7 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
-import type { SubmitEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { LeafIcon } from "@/components/layout/LeafIcon";
 import { Panel } from "@/components/layout/Panel";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useHydrated } from "@/hooks/useHydrated";
 import { saveReview } from "@/hooks/useReview";
+import { SaveError } from "./SaveError";
 
 const fieldStyles =
   "rounded-2xl bg-background/40 px-4 text-base md:text-[0.9375rem]";
@@ -20,8 +21,7 @@ const labelStyles = "mb-2 text-[0.9375rem] font-semibold text-ink";
  * "required" stops empty fields, but lets a field of only spaces through. This
  * trims the spaces, then asks the browser to check the form again.
  */
-function trimAndCheck(event: SubmitEvent<HTMLFormElement>) {
-  const form = event.currentTarget;
+function trimAndCheck(form: HTMLFormElement): boolean {
   for (const field of form.elements) {
     if (
       field instanceof HTMLInputElement ||
@@ -30,17 +30,23 @@ function trimAndCheck(event: SubmitEvent<HTMLFormElement>) {
       field.value = field.value.trim();
     }
   }
-  if (!form.reportValidity()) {
-    event.preventDefault();
-  }
+  return form.reportValidity();
 }
 
 export function StartReviewForm() {
   const router = useRouter();
   const isReady = useHydrated();
+  const [saveFailed, setSaveFailed] = useState(false);
 
-  function startReview(formData: FormData) {
-    saveReview({
+  function startReview(event: SubmitEvent<HTMLFormElement>) {
+    // Stay on this page, so nothing typed is lost if the review can't be saved.
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!trimAndCheck(form)) {
+      return;
+    }
+    const formData = new FormData(form);
+    const isSaved = saveReview({
       startedAt: Date.now(),
       toolName: String(formData.get("toolName")),
       purpose: String(formData.get("purpose")),
@@ -48,7 +54,10 @@ export function StartReviewForm() {
       answers: {},
       currentIndex: 0,
     });
-    router.push("/review");
+    setSaveFailed(!isSaved);
+    if (isSaved) {
+      router.push("/review");
+    }
   }
 
   return (
@@ -56,11 +65,7 @@ export function StartReviewForm() {
       <h2 id="start-review-heading" className="text-[1.625rem]">
         Start a review
       </h2>
-      <form
-        action={startReview}
-        onSubmit={trimAndCheck}
-        className="mt-4 space-y-4.5"
-      >
+      <form onSubmit={startReview} className="mt-4 space-y-4.5">
         <div>
           <Label htmlFor="tool-name" className={labelStyles}>
             Tool name
@@ -107,6 +112,7 @@ export function StartReviewForm() {
           Please don&apos;t enter student names or personal data. EthiChat only
           records information about the tool.
         </p>
+        {saveFailed && <SaveError />}
         {/* On a slow connection the page shows before its JavaScript arrives,
             so the button says it is getting ready instead of ignoring clicks. */}
         <Button

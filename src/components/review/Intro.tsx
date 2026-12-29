@@ -1,13 +1,11 @@
 import { CircleAlert } from "lucide-react";
 import questions from "@/data/questions.json";
+import { getValueName, groupQuestions } from "@/lib/groups";
 
-const values = [
-  "Human welfare",
-  "Privacy and consent",
-  "Trust",
-  "Accountability",
-  "Freedom from bias",
-];
+// The governance check is a group of questions, but not one of the values.
+const values = groupQuestions(questions)
+  .map((group) => getValueName(group.principle))
+  .filter((name) => name !== "Governance check");
 
 // Counted from the data, so the text stays right if the questions change.
 const questionCount = questions.length;
