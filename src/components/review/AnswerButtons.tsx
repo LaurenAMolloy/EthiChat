@@ -38,21 +38,21 @@ export function AnswerButtons({
           <label
             key={option.value}
             className={cn(
-              "flex h-13 min-w-36 cursor-pointer items-center justify-center gap-2 rounded-full border-2 px-6 font-semibold transition-colors duration-150 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 motion-reduce:transition-none",
+              "relative flex h-13 min-w-36 cursor-pointer items-center justify-center gap-2 rounded-full border-2 px-6 font-semibold transition-colors duration-150 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 motion-reduce:transition-none",
               isSelected
                 ? option.selectedStyles
                 : "border-input bg-background/40 text-ink hover:bg-secondary",
             )}
           >
-            {/* A real radio button, hidden from view but not from the keyboard
-                or screen readers. The label around it is what you see. */}
+            {/* A real radio button, see-through and stretched over the label.
+                Keyboards and screen readers still find it. */}
             <input
               type="radio"
               name={`question-${questionId}`}
               value={option.value}
               checked={isSelected}
               onChange={() => onAnswer(option.value)}
-              className="sr-only"
+              className="absolute inset-0 size-full cursor-pointer appearance-none rounded-full opacity-0"
             />
             {/* A tick as well as a colour, for anyone who can't tell the
                 colours apart. */}

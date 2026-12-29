@@ -15,7 +15,7 @@ Fill in the start form, then answer the 17 questions one at a time. No verdict y
 - [x] "Results coming soon" message after the last question
 - [x] Yes, No and Not sure as radio buttons, in the theme's answer colours
 - [x] Advice opens by itself on No or Not sure; "Why does this matter?" opens it at any time
-- [ ] Progress bar with "Question 2 of 17 · 1 answered" and the group names
+- [x] Progress bar with "Question 2 of 17 · 1 answered" and the group names
 - [ ] All three start form fields are required, and "Start review" opens `/review`
 - [ ] Tool name shown at the top of the question screen
 - [ ] Answers and tool details kept in `sessionStorage`, so a refresh doesn't lose them

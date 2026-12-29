@@ -420,6 +420,7 @@ Defined in `src/app/globals.css`. Shared names follow shadcn/ui, so `muted` is a
   /* Headings, gradient and leaves */
   --ink: #2e2050;
   --sunrise: #ffe3b8;
+  --sunset: #f2a65a; /* end of the progress bar */
   --blush: #fbe6f1;
   --leaf: #9cc48e;
   --leaf-light: #b7d6a6;
