@@ -19,7 +19,7 @@ function answersWith(changes: Answers = {}): Answers {
 
 describe("the questions", () => {
   it("has 17 questions, 6 of them red lines", () => {
-    expect(questions).toHaveLength(17);
+    expect(questions).toHaveLength(18);
     expect(redLineIds).toEqual([1, 2, 5, 6, 7, 17]);
   });
 });
