@@ -1,29 +1,36 @@
 # Current Feature
 
-## Feature: clearer focus outlines and bigger touch targets
+## Feature: code-scanner agent
 
 **Status:** Done
 
 ### Goal
 
-Make EthiChat easier to use with a keyboard and on a touch screen, by fixing two accessibility problems found in a code scan of `src/components`.
+A subagent that reads the code and reports security, performance and quality problems, without changing anything. It is the first subagent of Phase 3.
 
 ### Requirements
 
-- [x] Answer buttons, "Still to answer" links, main buttons and the logo show a full-strength purple outline when reached with the Tab key
-- [x] "Why does this matter?", the "Still to answer" links and the logo are at least 44px high
-- [x] "Still to answer" links stay compact when printed
-- [ ] The outline shows in Windows high-contrast mode (not tested: it should, because it is now a real outline and not a glow)
+- [x] `.claude/agents/code-scanner.md` exists, and Claude Code can start it by name
+- [x] It can only read and search files (`Read`, `Glob` and `Grep`), so it can't edit them
+- [x] It scans one folder when asked, and groups what it finds by severity
+- [x] It is told never to open `.env` files, and never to repeat a secret it finds
+- [x] Tried on EthiChat: its instructions on `src/components`, and the agent itself on `src/lib`
+- [x] The five follow-ups from the two scans fixed (see Notes)
+- [ ] A scan of the whole project (not tried yet)
 
 ### Out of scope (later features)
 
-- The other suggestions from the scan (see Notes)
-- The `code-scanner` agent, which has its own branch, `feature/code-scanner-agent`
+- The smaller suggestions from the scans, such as repeated button styles
+- Subagents for accessibility and privacy reviews
 
 ### Notes
 
-- The old outline was half-strength purple, about 2.4:1 against the background. The minimum is 3:1, and full strength is about 7:1
-- Follow-ups from the scan: move `getStatus` in `ValueOverview.tsx` into `src/lib/` with a test; show a message if a review can't be saved in the browser; take the value names in `Intro.tsx` from `questions.json`
+- The `.env` rule is an instruction, not a block. A deny rule in the project's Claude settings would be stronger
+- Its findings need checking: the scan of `src/components` missed two faint focus outlines, on the logo and the main buttons
+- Fixed after the `src/lib` scan: an empty question list now gives "Review incomplete", not "Go ahead" (a verdict rule, changed with Lauren's approval); `prisma.ts` gives a clear error if `DATABASE_URL` is missing
+- Fixed after the `src/components` scan: the rule for each value's status moved into `src/lib/groups.ts` with tests; a message shows if the browser can't save the review; the value names on the start screen come from `questions.json`
+- When a page first uses the database, the build on GitHub may need a `DATABASE_URL`, because `prisma.ts` now stops without one
+- Still to check: the focus outlines in Windows high-contrast mode
 - Still to check from `/cleanup`: that `/feature` and `/cleanup` appear in the menu, that `/cleanup` runs its searches without asking after its permissions were narrowed, that it offers a `chore/cleanup` branch on `main`, and that it asks before deleting any file
 - From automatic deployment: before sign-in (Phase 4), make the website wait for the migration. At the moment both start at the same time, which is safe only while no page uses the database
 - Vercel's Web Analytics and Speed Insights stay off, to match the GDPR rules
@@ -56,3 +63,4 @@ Make EthiChat easier to use with a keyboard and on a touch screen, by fixing two
 - **2026-12-29:** `/feature` skill done, replacing `/finish-feature`: load, start, review, explain and complete, adapted from a skill on Lauren's Udemy course. `review` found that `load` could edit an out-of-date file, so it now gets the latest `main` first. Still to do: check that it appears in the menu, and try `load` and `start` on the next feature.
 - **2026-12-29:** `/cleanup` skill done, adapted from a skill on Lauren's Udemy course: `check` reports, and `run` fixes only what Lauren chooses. It compares the code with `.env.example`, because AI tools never read the other `.env` files. Trying it out corrected the project overview (database, sign-in roles, folders), the coding standards and the screenshot names.
 - **2026-12-29:** Accessibility fixes done, after a code scan of `src/components`: full-strength focus outlines on buttons and links, and touch targets of at least 44px for the advice button, "Still to answer" links and logo. Measured in Chrome. Still to do: check the outlines in Windows high-contrast mode.
+- **2026-12-29:** `code-scanner` agent done, the first subagent of Phase 3. It reads the code and reports problems, but can't edit files. A scan of `src/components` with its instructions led to the accessibility fixes above, and both scans led to five more fixes, including that a review with no questions is now "Review incomplete". Still to do: try it on the whole project.
