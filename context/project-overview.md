@@ -533,7 +533,7 @@ The phases are explained in `project-spec.md`.
 **Phase 2: Database and CI/CD**
 
 7. [x] GitHub Actions: lint, tests and build on every pull request
-8. [ ] Prisma with Neon PostgreSQL, and the first migration
+8. [x] Prisma with Neon PostgreSQL, and the first migration
 9. [ ] Automatic deployment, with migrations
 
 **Phase 3: Claude Code setup**
