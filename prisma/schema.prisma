@@ -1,0 +1,85 @@
+// EthiChat's database tables. Each "model" becomes one table.
+// There are no fields for people's names or student data: only roles.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// The database address is in prisma.config.ts, so it never appears here.
+datasource db {
+  provider = "postgresql"
+}
+
+enum Verdict {
+  GO_AHEAD
+  USE_WITH_CAUTION
+  NOT_YET
+  INCOMPLETE
+}
+
+// "Review overdue" isn't here: it is worked out from nextReviewDate.
+enum RegisterStatus {
+  APPROVED
+  APPROVED_WITH_CONDITIONS
+  NOT_YET
+}
+
+model School {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+
+  reviews         Review[]
+  registerEntries RegisterEntry[]
+
+  @@map("schools")
+}
+
+/// One tool, reviewed once by the panel.
+model Review {
+  id                 String   @id @default(cuid())
+  toolName           String
+  purpose            String
+  reviewedByRole     String // e.g. "AI review panel"
+  /// Which version of the questions was answered, so old reviews stay accurate.
+  questionSetVersion Int
+  answers            Json // question id and answer, e.g. { "1": "yes", "2": "no" }
+  verdict            Verdict
+  createdAt          DateTime @default(now())
+
+  schoolId String
+  school   School @relation(fields: [schoolId], references: [id])
+
+  registerEntry RegisterEntry?
+
+  @@index([schoolId, createdAt])
+  @@map("reviews")
+}
+
+/// What the school decided about a tool.
+model RegisterEntry {
+  id              String         @id @default(cuid())
+  toolName        String
+  purpose         String
+  publicSummary   String
+  ownerRole       String // e.g. "AI lead"
+  yearGroups      String
+  status          RegisterStatus
+  conditions      String?
+  dateReviewed    DateTime       @db.Date
+  nextReviewDate  DateTime       @db.Date
+  vendorTermsNote String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  schoolId String
+  school   School @relation(fields: [schoolId], references: [id])
+
+  // "unique" means a review can have only one register entry.
+  reviewId String @unique
+  review   Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, nextReviewDate])
+  @@map("register_entries")
+}
