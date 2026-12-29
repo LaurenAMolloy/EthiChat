@@ -1,32 +1,40 @@
 # Current Feature
 
-## Feature: Verdict rules
+## Feature: Results screen
 
-**Status:** Complete
+**Status:** In progress
 
 ### Goal
 
-A tested function that turns a review's answers into a verdict. No results screen yet.
+After question 17, the panel sees the verdict and every answer, and can print it. This completes Phase 1.
 
 ### Requirements
 
-- [x] Vitest installed, run with `npm test`
-- [x] `getVerdict` in `src/lib/verdict.ts` follows the rules in `project-spec.md`, in order
-- [x] Tests for every rule and its edges, using the real questions
-- [x] A red line never stops the panel moving on to the next questions
-- [x] `npm run lint`, `npm test` and `npm run build` pass
+- [x] Verdict banner with the tool name, purpose, reviewer and date, in the verdict's colour
+- [x] Overview by value: how many questions are met for each human value and the governance check
+- [ ] "Red lines not met" box, shown only if there are any
+- [ ] "Review incomplete" lists the unanswered questions, with a link to each
+- [ ] Every question and answer grouped by value, with advice under each concern
+- [ ] "Change answers" and "Print result" buttons
+- [ ] Print styles: no buttons or background artwork, sensible page breaks
+- [ ] Works with the keyboard and on a phone, for all four verdicts
+- [ ] `npm run lint`, `npm test` and `npm run build` pass
 
 ### Out of scope (later features)
 
-- Showing the verdict: that is the results screen
+- "Save to register": Phase 5, once there is a database and sign-in
+
+### Notes
+
+- Design reference: `context/screenshots/3. Result@1x.png`
+- Question 16's advice now says "Record their roles in the register", not names, to match the GDPR rules in `project-spec.md`
 
 ---
 
 ## Up next
 
-1. Results screen
-2. GitHub Actions checks
-3. Database: Neon and Prisma
+1. GitHub Actions checks
+2. Database: Neon and Prisma
 
 ---
 

@@ -3,6 +3,13 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { cn } from "@/lib/utils";
 
+// Each includes the space at the sides.
+const widths = {
+  wide: "max-w-[70rem]",
+  medium: "max-w-[65rem]",
+  narrow: "max-w-[58.75rem]",
+};
+
 type PageShellProps = {
   /** Shown beside the leaf, in place of the word "EthiChat". */
   headerTitle?: ReactNode;
@@ -10,8 +17,7 @@ type PageShellProps = {
   headerContent?: ReactNode;
   /** Artwork shown behind the page, such as leaves. */
   decoration?: ReactNode;
-  /** A narrower page, for screens with a single column. */
-  narrow?: boolean;
+  width?: keyof typeof widths;
   /** Moves the sunrise from the top right to the top left. */
   sunriseLeft?: boolean;
   children: ReactNode;
@@ -22,7 +28,7 @@ export function PageShell({
   headerTitle,
   headerContent,
   decoration,
-  narrow = false,
+  width = "wide",
   sunriseLeft = false,
   children,
 }: PageShellProps) {
@@ -34,7 +40,7 @@ export function PageShell({
       <div
         className={cn(
           "mx-auto flex min-h-dvh flex-col gap-10 px-5 py-6 sm:px-10 sm:py-10",
-          narrow ? "max-w-[58.75rem]" : "max-w-[70rem]",
+          widths[width],
         )}
       >
         <Header title={headerTitle}>{headerContent}</Header>

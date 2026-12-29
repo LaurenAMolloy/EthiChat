@@ -86,7 +86,7 @@ export function QuestionCard({
           </Button>
         )}
         <Button type="button" size="pill" className="ml-auto" onClick={onNext}>
-          {isLast ? "Finish" : "Next question"}
+          {isLast ? "See result" : "Next question"}
         </Button>
       </div>
     </Panel>

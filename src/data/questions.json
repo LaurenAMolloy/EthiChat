@@ -124,7 +124,7 @@
     "principle": "Governance check",
     "question": "Is it clear who is responsible if the tool gets something wrong about a student?",
     "safe_answer": "yes",
-    "advice": "Responsibility sits with the AI lead and the teacher who signed the decision. If the panel can't name them, the tool isn't ready. Record the names in the register.",
+    "advice": "Responsibility sits with the AI lead and the teacher who signed the decision. If the panel can't name them, the tool isn't ready. Record their roles in the register.",
     "critical": false
   },
   {

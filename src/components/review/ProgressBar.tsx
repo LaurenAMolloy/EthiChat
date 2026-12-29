@@ -15,8 +15,7 @@ type ProgressBarProps = {
   answeredCount: number;
   questionCount: number;
   groups: string[];
-  /** Undefined once the review is finished. */
-  currentGroup?: string;
+  currentGroup: string;
 };
 
 export function ProgressBar({
