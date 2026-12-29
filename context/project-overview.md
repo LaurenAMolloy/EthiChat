@@ -242,6 +242,7 @@ flowchart TB
 | **Styling**        | Tailwind CSS v4 + shadcn/ui | Themed to match the design prototype        |
 | **Icons**          | Lucide React                | Leaf, ShieldCheck, Lock, Scale, etc.        |
 | **AI (later)**     | Claude API (Anthropic)      | Drafts public summaries; server-side only   |
+| **Validation**     | Zod                         | From Phase 4: one schema per form           |
 | **Tests**          | Vitest                      | Verdict rules, question groups; dates later |
 
 ### Important Development Notes
@@ -449,6 +450,7 @@ ethichat/
 │   │   ├── verdict.ts            # verdict rules (+ verdict.test.ts)
 │   │   ├── groups.ts             # groups questions by value (+ groups.test.ts)
 │   │   ├── review.ts             # checks a saved review (+ review.test.ts)
+│   │   ├── validation/           # Zod schemas, one file per area (later)
 │   │   ├── dates.ts              # next review date helpers (later)
 │   │   ├── summary.ts            # AI draft summary (later) + summary.eval.ts
 │   │   ├── prisma.ts
@@ -488,25 +490,26 @@ The phases are explained in `project-spec.md`.
 
 **Phase 4: Sign-in**
 
-12. [ ] NextAuth v5 with Google, invitations and roles
+12. [ ] Form validation with Zod, starting with the "Start a review" form (see `form-validation.md`)
+13. [ ] NextAuth v5 with Google, invitations and roles
 
 **Phase 5: Save, register and dashboard**
 
-13. [ ] Save, list and open reviews
-14. [ ] Save to register form, with automatic next review date
-15. [ ] Public parent cards and panel view
-16. [ ] Dashboard
-17. [ ] PDF register
+14. [ ] Save, list and open reviews
+15. [ ] Save to register form, with automatic next review date
+16. [ ] Public parent cards and panel view
+17. [ ] Dashboard
+18. [ ] PDF register
 
 **Phase 6: The school's own policy**
 
-18. [ ] Policy document uploads to Cloudflare R2
-19. [ ] Question manager with versions
+19. [ ] Policy document uploads to Cloudflare R2
+20. [ ] Question manager with versions
 
 **Phase 7: AI extras (optional)**
 
-20. [ ] AI-drafted summary for families, with panel approval, and evals
-21. [ ] Draft questions from a policy
+21. [ ] AI-drafted summary for families, with panel approval, and evals
+22. [ ] Draft questions from a policy
 
 **Throughout:** example tools with expected verdicts, user testing with colleagues, accessibility checks.
 

@@ -152,7 +152,7 @@ NextAuth needs these to sign people in with Google. Their shape comes from the A
 
 - id, email, emailVerified
 - name, image: part of the adapter's model, but **left empty**: the Google `profile` callback returns only the email, so names and photos are never saved
-- role (admin | panel | staff), schoolId: EthiChat's own fields
+- role (ADMIN | PANEL | STAFF), schoolId: EthiChat's own fields
 
 **ACCOUNT**
 
@@ -199,7 +199,7 @@ NextAuth needs these to sign people in with Google. Their shape comes from the A
 
 **REGISTERENTRY**
 
-- id, schoolId, reviewId, toolName, purpose, publicSummary, ownerRole, yearGroups, status (approved | approved_with_conditions | not_yet), conditions, dateReviewed, nextReviewDate, vendorTermsNote, summaryAiDrafted, createdAt, updatedAt
+- id, schoolId, reviewId, toolName, purpose, publicSummary, ownerRole, yearGroups, status (APPROVED | APPROVED_WITH_CONDITIONS | NOT_YET), conditions, dateReviewed, nextReviewDate, vendorTermsNote, summaryAiDrafted, createdAt, updatedAt
 
 **REVIEWREQUEST**
 
@@ -241,7 +241,8 @@ NextAuth needs these to sign people in with Google. Their shape comes from the A
 - **PDF**: print route with print CSS first; `@react-pdf/renderer` if a branded PDF is needed
 - **Styling**: Tailwind CSS v4 with shadcn/ui, themed to match the design prototype
 - **AI (later)**: Claude API, server-side only
-- **Tests**: Vitest for verdict rules, review dates and question versions
+- **Validation**: Zod, with one schema per form shared by the browser and the server. Rules for each form are in `form-validation.md`
+- **Tests**: Vitest for form schemas, verdict rules, review dates and question versions
 
 ## UI/UX
 
@@ -273,7 +274,10 @@ Tools that help build EthiChat, not features of the app.
 - MCP: Neon's server, connected to the development branch only, never production
 
 **Phase 4: Sign-in**
-NextAuth with Google, invitations and roles. Comes before saving, so every Server Action that writes data can check who is asking.
+1. Form validation with Zod (see `form-validation.md`): install it, move the "Start a review" form onto it, and show errors under each field
+2. NextAuth with Google, invitations and roles
+
+Comes before saving, so every Server Action that writes data can check who is asking, then check what they sent.
 
 **Phase 5: Save, register and dashboard**
 Built in this order, each with tests:
@@ -283,8 +287,10 @@ Built in this order, each with tests:
 4. Dashboard: overview, reviews due, review requests, panel members
 5. PDF register
 
+Each form has its own Zod schema: answers, save to register and review requests.
+
 **Phase 6: The school's own policy**
-Policy document uploads to Cloudflare R2, then the question manager with versions.
+Policy document uploads to Cloudflare R2, then the question manager with versions. Zod checks both forms, including the type and size of each file on the server.
 
 **Phase 7: AI extras (optional)**
 Draft family summaries, draft questions from a policy, evals.

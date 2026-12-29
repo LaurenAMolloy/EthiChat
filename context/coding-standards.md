@@ -13,7 +13,7 @@
 - Read `AGENTS.md` and `node_modules/next/dist/docs/` before using a Next.js API. Next.js 16 differs from older versions.
 - Server Components by default. Add `"use client"` only when a component needs state, effects or event handlers.
 - Keep `"use client"` components small and push them down the tree (e.g. `AnswerButtons`, not the whole page).
-- Use Server Actions for saving data. Validate input on the server.
+- Use Server Actions for saving data. Validate input on the server with Zod.
 - Never import Prisma or the database in a `"use client"` file.
 
 ## Components
@@ -35,6 +35,13 @@
 - The questions come from `src/data/questions.json`. Do not reword or change questions, red lines or verdict rules without asking Lauren.
 - Business logic lives in `src/lib/` as plain functions (e.g. `getVerdict`, `getNextReviewDate`), not inside components.
 - Every function in `src/lib/` has a Vitest test next to it (`verdict.test.ts`).
+
+## Form Validation
+
+- Every form has a Zod schema in `src/lib/validation/`, used in the browser and on the server. The rules for each form are in `form-validation.md`.
+- Every Server Action that takes form data checks the user's role, then runs `safeParse`, and saves only the parsed data.
+- Errors show under the field in plain UK English, linked with `aria-describedby`.
+- Never log raw form input.
 
 ## Database
 
