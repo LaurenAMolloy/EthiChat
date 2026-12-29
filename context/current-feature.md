@@ -20,7 +20,7 @@ A subagent that reads the code and reports security, performance and quality pro
 
 ### Out of scope (later features)
 
-- The smaller suggestions from the scans, such as repeated button styles
+- The smaller suggestions from the scans, such as repeated button styles (full list in `scan-findings.md`)
 - Subagents for accessibility and privacy reviews
 
 ### Notes
