@@ -20,7 +20,7 @@ A subagent that reads the code and reports security, performance and quality pro
 
 ### Out of scope (later features)
 
-- The smaller suggestions from the scans, such as repeated button styles
+- The smaller suggestions from the scans, such as repeated button styles (full list in `scan-findings.md`)
 - Subagents for accessibility and privacy reviews
 
 ### Notes
@@ -42,7 +42,8 @@ A subagent that reads the code and reports security, performance and quality pro
 1. The `/research` and `/list-components` skills (Phase 3)
 2. Subagents for accessibility and privacy reviews (Phase 3)
 3. Neon MCP server, development branch only (Phase 3)
-4. Sign-in (Phase 4)
+4. Form validation with Zod (Phase 4, see `form-validation.md`)
+5. Sign-in (Phase 4)
 
 ---
 
