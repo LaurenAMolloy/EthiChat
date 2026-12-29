@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { PageShell } from "@/components/layout/PageShell";
 import { ResultsScreen } from "@/components/results/ResultsScreen";
@@ -14,6 +14,7 @@ import { NoReview } from "./NoReview";
 import { ProgressBar } from "./ProgressBar";
 import { QuestionCard } from "./QuestionCard";
 import { QuestionLeaves } from "./QuestionLeaves";
+import { SaveError } from "./SaveError";
 
 const questions: Question[] = questionData;
 const groupNames = groupQuestions(questions).map((group) => group.principle);
@@ -21,6 +22,7 @@ const groupNames = groupQuestions(questions).map((group) => group.principle);
 export function ReviewFlow() {
   const review = useReview();
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   // "undefined" lasts for a moment while the page loads, so show no message.
   if (!review) {
@@ -36,23 +38,38 @@ export function ReviewFlow() {
   // of step.
   const answeredCount = Object.keys(answers).length;
 
+  function save(newReview: Review): boolean {
+    const isSaved = saveReview(newReview);
+    setSaveFailed(!isSaved);
+    return isSaved;
+  }
+
+  // Fixed to the top of the window, so it is seen wherever the panel is.
+  const saveError = saveFailed && (
+    <div className="fixed inset-x-4 top-4 z-10 mx-auto max-w-xl print:hidden">
+      <SaveError />
+    </div>
+  );
+
   function goTo(review: Review, index: number) {
     // flushSync updates the page straight away, so the new heading is there
     // to focus. Focusing it makes screen readers read out the new question.
-    flushSync(() =>
-      saveReview({
+    const isSaved = flushSync(() =>
+      save({
         ...review,
         currentIndex: index,
         hasSeenResult: review.hasSeenResult || index === questions.length,
       }),
     );
-    headingRef.current?.focus();
+    if (isSaved) {
+      headingRef.current?.focus();
+    }
   }
 
   function saveAnswer(review: Review, questionId: number, answer: Answer) {
     // Make a new object instead of changing the old one: React only redraws
     // the page when it is given something new.
-    saveReview({
+    save({
       ...review,
       answers: { ...review.answers, [questionId]: answer },
     });
@@ -60,18 +77,21 @@ export function ReviewFlow() {
 
   if (currentIndex === questions.length) {
     return (
-      <ResultsScreen
-        review={review}
-        questions={questions}
-        headingRef={headingRef}
-        onChangeAnswers={() => goTo(review, 0)}
-        onGoToQuestion={(id) =>
-          goTo(
-            review,
-            questions.findIndex((question) => question.id === id),
-          )
-        }
-      />
+      <>
+        {saveError}
+        <ResultsScreen
+          review={review}
+          questions={questions}
+          headingRef={headingRef}
+          onChangeAnswers={() => goTo(review, 0)}
+          onGoToQuestion={(id) =>
+            goTo(
+              review,
+              questions.findIndex((question) => question.id === id),
+            )
+          }
+        />
+      </>
     );
   }
 
@@ -95,6 +115,7 @@ export function ReviewFlow() {
         </p>
       }
     >
+      {saveError}
       <ProgressBar
         answeredCount={answeredCount}
         questionCount={questions.length}

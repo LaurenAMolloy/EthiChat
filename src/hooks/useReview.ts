@@ -15,9 +15,24 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function saveReview(review: Review) {
-  sessionStorage.setItem(storageKey, JSON.stringify(review));
+/** Gives back false if the browser couldn't save, e.g. storage is blocked. */
+export function saveReview(review: Review): boolean {
+  try {
+    sessionStorage.setItem(storageKey, JSON.stringify(review));
+  } catch {
+    return false;
+  }
   listeners.forEach((listener) => listener());
+  return true;
+}
+
+/** Blocked storage can't be read either, so treat it as no review. */
+function readReview() {
+  try {
+    return sessionStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -27,7 +42,7 @@ export function saveReview(review: Review) {
 export function useReview(): Review | null | undefined {
   const saved = useSyncExternalStore(
     subscribe,
-    () => sessionStorage.getItem(storageKey),
+    readReview,
     () => undefined,
   );
   // Storage only holds text, so turn it back into an object.
