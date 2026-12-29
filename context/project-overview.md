@@ -448,6 +448,7 @@ ethichat/
 │   ├── lib/
 │   │   ├── verdict.ts            # verdict rules (+ verdict.test.ts)
 │   │   ├── groups.ts             # groups questions by value (+ groups.test.ts)
+│   │   ├── review.ts             # checks a saved review (+ review.test.ts)
 │   │   ├── dates.ts              # next review date helpers (later)
 │   │   ├── summary.ts            # AI draft summary (later) + summary.eval.ts
 │   │   ├── prisma.ts

@@ -23,6 +23,7 @@ This web app is being developed with the help of Claude (Anthropic, 2026), a gen
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Wrote the `/cleanup` skill, adapted from a Udemy course file; tested it with a temporary file of made-up problems; used it to correct the project notes and rename the screenshots; explained how it works | Reviewed the feature and its checks |
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Scanned the components for problems; fixed faint keyboard focus outlines and small touch targets; measured the results in a browser; updated the project notes | Authorised the work |
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Set up the `code-scanner` agent from Lauren's instructions; added rules about `.env` files, secrets and folders to skip; tested it on two folders and checked its main findings; fixed five of them, with tests, including one verdict rule; updated the project notes | Provided the instructions; authorised the work |
+| 29 Dec 2026 | Claude Code (Opus 5.6) | Scanned the whole project with the `code-scanner` agent; fixed its three warnings (start form, damaged saved reviews, link size), with tests; checked them in a browser; updated the project notes | Asked for the scan; authorised the three fixes |
 
 ## Reference
 

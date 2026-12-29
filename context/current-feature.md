@@ -16,7 +16,7 @@ A subagent that reads the code and reports security, performance and quality pro
 - [x] It is told never to open `.env` files, and never to repeat a secret it finds
 - [x] Tried on EthiChat: its instructions on `src/components`, and the agent itself on `src/lib`
 - [x] The five follow-ups from the two scans fixed (see Notes)
-- [ ] A scan of the whole project (not tried yet)
+- [x] A scan of the whole project: nothing critical, 3 warnings (fixed) and 11 suggestions
 
 ### Out of scope (later features)
 
@@ -64,3 +64,4 @@ A subagent that reads the code and reports security, performance and quality pro
 - **2026-12-29:** `/cleanup` skill done, adapted from a skill on Lauren's Udemy course: `check` reports, and `run` fixes only what Lauren chooses. It compares the code with `.env.example`, because AI tools never read the other `.env` files. Trying it out corrected the project overview (database, sign-in roles, folders), the coding standards and the screenshot names.
 - **2026-12-29:** Accessibility fixes done, after a code scan of `src/components`: full-strength focus outlines on buttons and links, and touch targets of at least 44px for the advice button, "Still to answer" links and logo. Measured in Chrome. Still to do: check the outlines in Windows high-contrast mode.
 - **2026-12-29:** `code-scanner` agent done, the first subagent of Phase 3. It reads the code and reports problems, but can't edit files. A scan of `src/components` with its instructions led to the accessibility fixes above, and both scans led to five more fixes, including that a review with no questions is now "Review incomplete". Still to do: try it on the whole project.
+- **2026-12-29:** First `code-scanner` scan of the whole project, and its three warnings fixed: the start form is empty after "Review another tool", a damaged saved review shows "No review in progress" instead of crashing (`parseReview`, with tests), and the "View the AI register" link is 44px high. Checked in Chrome. The 11 smaller suggestions are not done.
