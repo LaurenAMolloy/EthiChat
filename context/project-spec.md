@@ -52,7 +52,7 @@ The panel answers questions about one tool. Each answer is Yes, No or Not sure.
 The verdict follows these rules, in order:
 
 1. Any red-line question answered No or Not sure → **Not yet**
-2. Any question unanswered → **Review incomplete**
+2. Any question unanswered, or no questions at all → **Review incomplete**
 3. Count concerns (No + Not sure): 0 = **Go ahead**, 1–2 = **Use with caution**, 3+ = **Not yet**
 
 A red line that is skipped, not answered, counts as unanswered (rule 2). The verdict is only shown at the end, not while answering.

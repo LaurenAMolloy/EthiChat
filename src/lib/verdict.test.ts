@@ -36,6 +36,10 @@ describe("isConcern", () => {
 });
 
 describe("getVerdict", () => {
+  it("says incomplete when there are no questions", () => {
+    expect(getVerdict([], {})).toBe("incomplete");
+  });
+
   it("says go ahead when every answer is Yes", () => {
     expect(getVerdict(questions, answersWith())).toBe("go-ahead");
   });

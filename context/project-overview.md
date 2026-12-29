@@ -72,7 +72,7 @@ Questions live in `src/data/questions.json`, not the database. Fields: `id`, `pr
 flowchart TD
     A[Answers] --> B{Any red line<br/>No or Not sure?}
     B -- yes --> R1[Not yet]
-    B -- no --> C{Any question<br/>unanswered?}
+    B -- no --> C{Any question unanswered,<br/>or no questions?}
     C -- yes --> I[Review incomplete]
     C -- no --> D{Concerns<br/>No + Not sure}
     D -- 0 --> G[Go ahead]
