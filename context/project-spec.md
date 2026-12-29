@@ -252,19 +252,38 @@ NextAuth needs these to sign people in with Google. Their shape comes from the A
 
 ## Build phases
 
+Each phase leaves the app working, and builds on the one before.
+
 **Phase 1: Prototype (no database)**
-Start screen, questions, verdict rules with tests, results, using the default questions from a file.
+Start screen (done), questions (done), verdict rules with Vitest tests, results. Uses the default questions from a file.
 
-**Phase 2: Sign-in, save and register**
-Neon + Prisma, NextAuth with Google and invitations, save reviews, register entries with review dates, parent cards.
+**Phase 2: Database and CI/CD**
+- Neon + Prisma with the first migration, and separate Neon branches for development and production
+- GitHub Actions runs lint, tests and build on every pull request; `main` only takes changes that pass
+- Automatic deployment from `main`, with migrations applied as part of it (`prisma migrate deploy`)
+- Example data only: nothing real is saved until sign-in works, and no page writes to the database yet
 
-**Phase 3: Dashboard**
-Overview, reviews due, review requests, panel members, PDF register.
+**Phase 3: Claude Code setup**
+Tools that help build EthiChat, not features of the app.
+- Custom skills for jobs that repeat, such as finishing a feature (checks, notes, AI log)
+- Subagents for review, such as accessibility and privacy checks
+- MCP: Neon's server, connected to the development branch only, never production
 
-**Phase 4: The school's own policy**
-Question manager with versions, policy document uploads.
+**Phase 4: Sign-in**
+NextAuth with Google, invitations and roles. Comes before saving, so every Server Action that writes data can check who is asking.
 
-**Phase 5: AI extras (optional)**
+**Phase 5: Save, register and dashboard**
+Built in this order, each with tests:
+1. Save, list and open reviews
+2. Register entries, with status, conditions and review dates
+3. Parent cards (public) and the panel view
+4. Dashboard: overview, reviews due, review requests, panel members
+5. PDF register
+
+**Phase 6: The school's own policy**
+Policy document uploads to Cloudflare R2, then the question manager with versions.
+
+**Phase 7: AI extras (optional)**
 Draft family summaries, draft questions from a policy, evals.
 
 **Throughout**: user testing with colleagues, accessibility checks, AI declaration kept up to date.

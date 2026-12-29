@@ -38,6 +38,8 @@ Fill in the start form, then answer the 17 questions one at a time. No verdict y
 
 1. Verdict rules with tests
 2. Results screen
+3. GitHub Actions checks
+4. Database: Neon and Prisma
 
 ---
 

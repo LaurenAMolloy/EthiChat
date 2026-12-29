@@ -9,6 +9,7 @@ A web app that helps a school's AI review panel decide whether to use an AI tool
 Read the following to get the full context of the project:
 
 - @context/project-overview.md
+- @context/project-spec.md
 - @context/coding-standards.md
 - @context/ai-interaction.md
 - @context/current-feature.md

@@ -519,25 +519,51 @@ ethichat/
 
 ## Next Steps
 
-1. [ ] Initialise Next.js 16 project with TypeScript, Tailwind v4 and shadcn/ui
-2. [ ] Theme: colours, fonts and background from the design prototype
-3. [ ] Start screen (static, no saving)
-4. [ ] Question screen with local state (one question at a time)
+The phases are explained in `project-spec.md`.
+
+**Phase 1: Prototype**
+
+1. [x] Initialise Next.js 16 project with TypeScript, Tailwind v4 and shadcn/ui
+2. [x] Theme: colours, fonts and background from the design prototype
+3. [x] Start screen
+4. [x] Question screen (one question at a time)
 5. [ ] Verdict rules in `lib/verdict.ts`, with tests
-6. [ ] Results screen
-7. [ ] Set up Prisma with Neon PostgreSQL
-8. [ ] Create database migrations for the schema
-9. [ ] Save a review to the database
-10. [ ] Save to register form, with automatic next review date
-11. [ ] Public register page and panel view
-12. [ ] NextAuth v5 for panel members
-13. [ ] Print styles for results and register cards
-14. [ ] Example tools with expected verdicts (rule checks)
-15. [ ] AI-drafted summary for families, with panel approval
-16. [ ] Evals for AI summaries
-17. [ ] Optional dashboard
-18. [ ] User testing with colleagues, accessibility check and polish
-19. [ ] Deploy
+6. [ ] Results screen, with print styles
+
+**Phase 2: Database and CI/CD**
+
+7. [ ] GitHub Actions: lint, tests and build on every pull request
+8. [ ] Prisma with Neon PostgreSQL, and the first migration
+9. [ ] Automatic deployment, with migrations
+
+**Phase 3: Claude Code setup**
+
+10. [ ] Custom skills and subagents
+11. [ ] Neon MCP server, development branch only
+
+**Phase 4: Sign-in**
+
+12. [ ] NextAuth v5 with Google, invitations and roles
+
+**Phase 5: Save, register and dashboard**
+
+13. [ ] Save, list and open reviews
+14. [ ] Save to register form, with automatic next review date
+15. [ ] Public parent cards and panel view
+16. [ ] Dashboard
+17. [ ] PDF register
+
+**Phase 6: The school's own policy**
+
+18. [ ] Policy document uploads to Cloudflare R2
+19. [ ] Question manager with versions
+
+**Phase 7: AI extras (optional)**
+
+20. [ ] AI-drafted summary for families, with panel approval, and evals
+21. [ ] Draft questions from a policy
+
+**Throughout:** example tools with expected verdicts, user testing with colleagues, accessibility checks.
 
 ---
 
