@@ -15,12 +15,12 @@ export function UnansweredQuestions({
       <h2 id="unanswered-heading" className="text-2xl">
         Still to answer
       </h2>
-      <ul className="mt-3 space-y-2">
+      <ul className="mt-3 space-y-1">
         {questions.map((question) => (
           <li key={question.id}>
             <button
               type="button"
-              className="cursor-pointer rounded-sm py-1 text-left text-primary underline underline-offset-4 outline-none hover:no-underline print:text-foreground print:no-underline focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="min-h-11 cursor-pointer rounded-sm py-1 text-left text-primary underline underline-offset-4 hover:no-underline print:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring print:min-h-0 print:no-underline"
               onClick={() => onGoToQuestion(question.id)}
             >
               {question.question}

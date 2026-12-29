@@ -28,7 +28,7 @@ export function AdviceBox({ advice, isOpen, onToggle }: AdviceBoxProps) {
       <Button
         type="button"
         variant="link"
-        className="px-0 text-[0.9375rem] underline"
+        className="h-11 px-0 text-[0.9375rem] underline"
         aria-expanded={isOpen}
         aria-controls="advice"
         onClick={onToggle}

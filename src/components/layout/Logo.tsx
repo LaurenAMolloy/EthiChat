@@ -13,7 +13,7 @@ export function Logo({ iconOnly = false }: LogoProps) {
       aria-label={iconOnly ? "EthiChat home" : undefined}
       className="flex shrink-0 items-center gap-3 rounded-full"
     >
-      <span className="flex size-10 items-center justify-center rounded-full bg-primary [print-color-adjust:exact]">
+      <span className="flex size-11 items-center justify-center rounded-full bg-primary [print-color-adjust:exact]">
         <LeafIcon
           className="size-6"
           leafClassName="fill-secondary"
