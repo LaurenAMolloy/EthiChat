@@ -14,7 +14,7 @@ Fill in the start form, then answer the 17 questions one at a time. No verdict y
 - [x] A question can be skipped and come back to
 - [x] "Results coming soon" message after the last question
 - [x] Yes, No and Not sure as radio buttons, in the theme's answer colours
-- [ ] Advice opens by itself on No or Not sure; "Why does this matter?" opens it at any time
+- [x] Advice opens by itself on No or Not sure; "Why does this matter?" opens it at any time
 - [ ] Progress bar with "Question 2 of 17 · 1 answered" and the group names
 - [ ] All three start form fields are required, and "Start review" opens `/review`
 - [ ] Tool name shown at the top of the question screen

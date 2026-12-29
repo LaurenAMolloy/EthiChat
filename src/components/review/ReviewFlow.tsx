@@ -43,6 +43,9 @@ export function ReviewFlow() {
 
   return (
     <QuestionCard
+      // A new key gives each question a fresh card, so advice left open on one
+      // question doesn't stay open on the next.
+      key={question.id}
       question={question}
       answer={answers[question.id]}
       onAnswer={(answer) => saveAnswer(question.id, answer)}

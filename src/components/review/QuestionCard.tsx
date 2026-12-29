@@ -1,8 +1,9 @@
-import type { Ref } from "react";
+import { useState, type Ref } from "react";
 import { Panel } from "@/components/layout/Panel";
 import { Button } from "@/components/ui/button";
 import type { Answer } from "@/types/answer";
 import type { Question } from "@/types/question";
+import { AdviceBox } from "./AdviceBox";
 import { AnswerButtons } from "./AnswerButtons";
 
 type QuestionCardProps = {
@@ -26,6 +27,20 @@ export function QuestionCard({
   onNext,
   isLast,
 }: QuestionCardProps) {
+  // Starts open if you come back to a question that raised a concern.
+  const [isAdviceOpen, setIsAdviceOpen] = useState(
+    answer !== undefined && answer !== question.safe_answer,
+  );
+
+  function handleAnswer(newAnswer: Answer) {
+    onAnswer(newAnswer);
+    // Open the advice for a concern. A safe answer leaves it as it is, so it
+    // never disappears while someone is reading it.
+    if (newAnswer !== question.safe_answer) {
+      setIsAdviceOpen(true);
+    }
+  }
+
   return (
     <Panel aria-labelledby="question-heading">
       <div className="flex flex-wrap gap-2.5 text-sm font-semibold">
@@ -48,10 +63,14 @@ export function QuestionCard({
         {question.question}
       </h1>
       <AnswerButtons
-        key={question.id}
         questionId={question.id}
         answer={answer}
-        onAnswer={onAnswer}
+        onAnswer={handleAnswer}
+      />
+      <AdviceBox
+        advice={question.advice}
+        isOpen={isAdviceOpen}
+        onToggle={() => setIsAdviceOpen(!isAdviceOpen)}
       />
       <div className="mt-8 flex flex-wrap justify-between gap-3 border-t pt-6">
         {onBack && (
