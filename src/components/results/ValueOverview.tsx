@@ -1,23 +1,20 @@
 import { Panel } from "@/components/layout/Panel";
-import { countAnswers, getValueName, type QuestionGroup } from "@/lib/groups";
+import {
+  countAnswers,
+  getGroupStatus,
+  getValueName,
+  type GroupStatus,
+  type QuestionGroup,
+} from "@/lib/groups";
 import { cn } from "@/lib/utils";
 import type { Answers } from "@/types/answer";
 
-type Counts = ReturnType<typeof countAnswers>;
-
-/** The most serious thing to say about a group, with its colour. */
-function getStatus({ redLinesNotMet, concerns, unanswered }: Counts) {
-  if (redLinesNotMet > 0) {
-    return { text: "Red line not met", colour: "bg-no-bg text-no" };
-  }
-  if (concerns > 0) {
-    return { text: "Some concerns", colour: "bg-unsure-bg text-unsure" };
-  }
-  if (unanswered > 0) {
-    return { text: "Not finished", colour: "bg-muted text-muted-foreground" };
-  }
-  return { text: "All met", colour: "bg-yes-bg text-yes" };
-}
+const statusDisplay: Record<GroupStatus, { text: string; colour: string }> = {
+  "red-line": { text: "Red line not met", colour: "bg-no-bg text-no" },
+  concerns: { text: "Some concerns", colour: "bg-unsure-bg text-unsure" },
+  unfinished: { text: "Not finished", colour: "bg-muted text-muted-foreground" },
+  "all-met": { text: "All met", colour: "bg-yes-bg text-yes" },
+};
 
 type ValueOverviewProps = { groups: QuestionGroup[]; answers: Answers };
 
@@ -31,7 +28,7 @@ export function ValueOverview({ groups, answers }: ValueOverviewProps) {
       <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
         {groups.map(({ principle, questions }) => {
           const counts = countAnswers(questions, answers);
-          const status = getStatus(counts);
+          const status = statusDisplay[getGroupStatus(counts)];
           return (
             <li
               key={principle}

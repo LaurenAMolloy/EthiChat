@@ -35,3 +35,20 @@ export function countAnswers(questions: Question[], answers: Answers) {
     unanswered: unanswered.length,
   };
 }
+
+export type GroupStatus = "red-line" | "concerns" | "unfinished" | "all-met";
+
+/** The most serious thing to say about a group of questions. */
+export function getGroupStatus({
+  redLinesNotMet,
+  concerns,
+  unanswered,
+}: ReturnType<typeof countAnswers>): GroupStatus {
+  if (redLinesNotMet > 0) {
+    return "red-line";
+  }
+  if (concerns > 0) {
+    return "concerns";
+  }
+  return unanswered > 0 ? "unfinished" : "all-met";
+}
