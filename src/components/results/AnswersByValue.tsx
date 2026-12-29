@@ -24,12 +24,12 @@ export function AnswersByValue({ groups, answers }: AnswersByValueProps) {
               return (
                 <li
                   key={question.id}
-                  className="flex flex-col items-start gap-x-8 gap-y-2.5 border-t py-4 sm:flex-row sm:justify-between"
+                  className="flex flex-col items-start gap-x-8 gap-y-2.5 break-inside-avoid border-t py-4 sm:flex-row sm:justify-between"
                 >
                   <div className="space-y-2">
                     <p>{question.question}</p>
                     {question.critical && (
-                      <p className="w-fit rounded-full bg-no-bg px-2.5 py-0.5 text-xs font-semibold text-no">
+                      <p className="w-fit rounded-full print:border print:border-current bg-no-bg px-2.5 py-0.5 text-xs font-semibold text-no">
                         Red line
                       </p>
                     )}

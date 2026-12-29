@@ -20,7 +20,7 @@ export function UnansweredQuestions({
           <li key={question.id}>
             <button
               type="button"
-              className="cursor-pointer rounded-sm py-1 text-left text-primary underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="cursor-pointer rounded-sm py-1 text-left text-primary underline underline-offset-4 outline-none hover:no-underline print:text-foreground print:no-underline focus-visible:ring-3 focus-visible:ring-ring/50"
               onClick={() => onGoToQuestion(question.id)}
             >
               {question.question}

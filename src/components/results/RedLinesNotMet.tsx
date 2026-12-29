@@ -7,7 +7,7 @@ export function RedLinesNotMet({ questions }: RedLinesNotMetProps) {
   return (
     <Panel
       aria-labelledby="red-lines-heading"
-      className="border-2 border-no/40 shadow-none"
+      className="border-2 border-no/40 shadow-none print:break-inside-avoid"
     >
       <h2 id="red-lines-heading" className="text-2xl text-no">
         Red lines not met

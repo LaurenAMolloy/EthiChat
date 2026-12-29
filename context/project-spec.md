@@ -257,8 +257,8 @@ NextAuth needs these to sign people in with Google. Their shape comes from the A
 
 Each phase leaves the app working, and builds on the one before.
 
-**Phase 1: Prototype (no database)**
-Start screen (done), questions (done), verdict rules with Vitest tests, results. Uses the default questions from a file.
+**Phase 1: Prototype (no database) (done)**
+Start screen, questions, verdict rules with Vitest tests, results. Uses the default questions from a file.
 
 **Phase 2: Database and CI/CD**
 - Neon + Prisma with the first migration, and separate Neon branches for development and production

@@ -35,7 +35,7 @@ export function ValueOverview({ groups, answers }: ValueOverviewProps) {
           return (
             <li
               key={principle}
-              className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t py-3.5"
+              className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t py-3.5 print:break-inside-avoid"
             >
               <div>
                 <p className="font-semibold text-ink">{getValueName(principle)}</p>
@@ -45,7 +45,7 @@ export function ValueOverview({ groups, answers }: ValueOverviewProps) {
               </div>
               <span
                 className={cn(
-                  "rounded-full px-3 py-1 text-sm font-semibold",
+                  "rounded-full print:border print:border-current px-3 py-1 text-sm font-semibold",
                   status.colour,
                 )}
               >

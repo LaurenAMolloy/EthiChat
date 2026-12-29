@@ -36,10 +36,12 @@ export function PageShell({
     // "isolate" keeps the artwork behind this page's content, but in front of
     // the background gradient.
     <div className={cn("relative isolate", sunriseLeft && "bg-sunrise-left")}>
-      {decoration}
+      {decoration && <div className="print:hidden">{decoration}</div>}
       <div
         className={cn(
           "mx-auto flex min-h-dvh flex-col gap-10 px-5 py-6 sm:px-10 sm:py-10",
+          // On paper, plain blocks split across pages better than flex.
+          "print:block print:min-h-0 print:max-w-none print:space-y-6 print:p-0",
           widths[width],
         )}
       >

@@ -527,8 +527,8 @@ The phases are explained in `project-spec.md`.
 2. [x] Theme: colours, fonts and background from the design prototype
 3. [x] Start screen
 4. [x] Question screen (one question at a time)
-5. [ ] Verdict rules in `lib/verdict.ts`, with tests
-6. [ ] Results screen, with print styles
+5. [x] Verdict rules in `lib/verdict.ts`, with tests
+6. [x] Results screen, with print styles
 
 **Phase 2: Database and CI/CD**
 

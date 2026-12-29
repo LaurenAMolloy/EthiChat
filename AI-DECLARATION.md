@@ -12,6 +12,7 @@ This web app is being developed with the help of Claude (Anthropic, 2026), a gen
 | 28 Dec 2026 | Claude Code (Opus 5.6) | Planned and built the static start screen: header, footer, intro, form and leaves; checked layout, keyboard use and contrast; suggested darker field outlines for accessibility | Provided the design and wording; approved the plan and each step; chose the darker outlines |
 | 28–29 Dec 2026 | Claude Code (Opus 5.6) | Planned and built the question screen: question flow, answer buttons, advice box, progress bar, form checks and keeping the review in the browser tab; tested it in a browser; explained the React ideas used | Provided the design, questions and advice; approved the plan, the design choices and each step |
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Updated the build order in the project notes; wrote the verdict rules in TypeScript, with automatic tests | Proposed the new build order; provided and confirmed the verdict rules; decided a red line should never stop the panel seeing the other questions |
+| 29 Dec 2026 | Claude Code (Opus 5.6) | Planned and built the results screen: verdict banner, overview by value, red lines, answers with advice, and print styles; noticed that question 16's advice asked for names, against the GDPR rules | Provided the design; asked for an overview across all the human values; approved the plan, each step and the change to question 16's wording |
 
 ## Reference
 

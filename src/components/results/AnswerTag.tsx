@@ -13,7 +13,7 @@ export function AnswerTag({ answer }: { answer?: Answer }) {
   return (
     <span
       className={cn(
-        "shrink-0 rounded-full px-3.5 py-1 text-sm font-semibold",
+        "shrink-0 rounded-full print:border print:border-current px-3.5 py-1 text-sm font-semibold",
         colour,
       )}
     >

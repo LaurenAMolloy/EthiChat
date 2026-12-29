@@ -1,3 +1,4 @@
+import { Printer } from "lucide-react";
 import type { Ref } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/button";
@@ -74,15 +75,21 @@ export function ResultsScreen({
         )}
         <ValueOverview groups={groups} answers={answers} />
         <AnswersByValue groups={groups} answers={answers} />
-        <Button
-          type="button"
-          variant="outline"
-          size="pill"
-          className="border-2 border-primary text-primary hover:text-primary"
-          onClick={onChangeAnswers}
-        >
-          Change answers
-        </Button>
+        <div className="flex flex-wrap justify-between gap-3 print:hidden">
+          <Button
+            type="button"
+            variant="outline"
+            size="pill"
+            className="border-2 border-primary text-primary hover:text-primary"
+            onClick={onChangeAnswers}
+          >
+            Change answers
+          </Button>
+          <Button type="button" size="pill" onClick={() => window.print()}>
+            <Printer aria-hidden="true" />
+            Print result
+          </Button>
+        </div>
       </div>
     </PageShell>
   );
