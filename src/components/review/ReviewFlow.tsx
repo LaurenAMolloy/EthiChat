@@ -39,7 +39,13 @@ export function ReviewFlow() {
   function goTo(review: Review, index: number) {
     // flushSync updates the page straight away, so the new heading is there
     // to focus. Focusing it makes screen readers read out the new question.
-    flushSync(() => saveReview({ ...review, currentIndex: index }));
+    flushSync(() =>
+      saveReview({
+        ...review,
+        currentIndex: index,
+        hasSeenResult: review.hasSeenResult || index === questions.length,
+      }),
+    );
     headingRef.current?.focus();
   }
 
@@ -59,6 +65,12 @@ export function ReviewFlow() {
         questions={questions}
         headingRef={headingRef}
         onChangeAnswers={() => goTo(review, 0)}
+        onGoToQuestion={(id) =>
+          goTo(
+            review,
+            questions.findIndex((question) => question.id === id),
+          )
+        }
       />
     );
   }
@@ -102,6 +114,11 @@ export function ReviewFlow() {
         }
         onNext={() => goTo(review, currentIndex + 1)}
         isLast={currentIndex === questions.length - 1}
+        onBackToResult={
+          review.hasSeenResult
+            ? () => goTo(review, questions.length)
+            : undefined
+        }
       />
     </PageShell>
   );

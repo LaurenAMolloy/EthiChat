@@ -13,4 +13,6 @@ export type Review = {
    * last question means the review is finished.
    */
   currentIndex: number;
+  /** True once the panel has reached the result, so they can jump back to it. */
+  hasSeenResult?: boolean;
 };

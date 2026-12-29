@@ -17,6 +17,8 @@ type QuestionCardProps = {
   onBack?: () => void;
   onNext: () => void;
   isLast: boolean;
+  /** Only passed in once the panel has seen the result. */
+  onBackToResult?: () => void;
 };
 
 export function QuestionCard({
@@ -27,6 +29,7 @@ export function QuestionCard({
   onBack,
   onNext,
   isLast,
+  onBackToResult,
 }: QuestionCardProps) {
   // Starts open if you come back to a question that raised a concern.
   const [isAdviceOpen, setIsAdviceOpen] = useState(
@@ -85,9 +88,23 @@ export function QuestionCard({
             Back
           </Button>
         )}
-        <Button type="button" size="pill" className="ml-auto" onClick={onNext}>
-          {isLast ? "See result" : "Next question"}
-        </Button>
+        <div className="ml-auto flex flex-wrap justify-end gap-3">
+          {/* The last question's main button already goes to the result. */}
+          {onBackToResult && !isLast && (
+            <Button
+              type="button"
+              variant="outline"
+              size="pill"
+              className="border-2 border-primary text-primary hover:text-primary"
+              onClick={onBackToResult}
+            >
+              Back to result
+            </Button>
+          )}
+          <Button type="button" size="pill" onClick={onNext}>
+            {isLast ? "See result" : "Next question"}
+          </Button>
+        </div>
       </div>
     </Panel>
   );

@@ -2,9 +2,12 @@ import type { Ref } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/button";
 import { countAnswers, groupQuestions } from "@/lib/groups";
-import { getVerdict } from "@/lib/verdict";
+import { getVerdict, isConcern } from "@/lib/verdict";
 import type { Question } from "@/types/question";
 import type { Review } from "@/types/review";
+import { AnswersByValue } from "./AnswersByValue";
+import { RedLinesNotMet } from "./RedLinesNotMet";
+import { UnansweredQuestions } from "./UnansweredQuestions";
 import { ValueOverview } from "./ValueOverview";
 import { VerdictBanner } from "./VerdictBanner";
 
@@ -15,6 +18,7 @@ type ResultsScreenProps = {
   questions: Question[];
   headingRef: Ref<HTMLHeadingElement>;
   onChangeAnswers: () => void;
+  onGoToQuestion: (questionId: number) => void;
 };
 
 export function ResultsScreen({
@@ -22,8 +26,17 @@ export function ResultsScreen({
   questions,
   headingRef,
   onChangeAnswers,
+  onGoToQuestion,
 }: ResultsScreenProps) {
   const { answers } = review;
+  const groups = groupQuestions(questions);
+  const redLinesNotMet = questions.filter(
+    (question) => question.critical && isConcern(question, answers[question.id]),
+  );
+  const unanswered = questions.filter(
+    (question) => answers[question.id] === undefined,
+  );
+
   return (
     <PageShell
       width="medium"
@@ -50,7 +63,17 @@ export function ResultsScreen({
           verdict={getVerdict(questions, answers)}
           counts={countAnswers(questions, answers)}
         />
-        <ValueOverview groups={groupQuestions(questions)} answers={answers} />
+        {redLinesNotMet.length > 0 && (
+          <RedLinesNotMet questions={redLinesNotMet} />
+        )}
+        {unanswered.length > 0 && (
+          <UnansweredQuestions
+            questions={unanswered}
+            onGoToQuestion={onGoToQuestion}
+          />
+        )}
+        <ValueOverview groups={groups} answers={answers} />
+        <AnswersByValue groups={groups} answers={answers} />
         <Button
           type="button"
           variant="outline"
