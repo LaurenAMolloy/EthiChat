@@ -1,36 +1,30 @@
 # Current Feature
 
-## Feature: /cleanup skill
+## Feature: clearer focus outlines and bigger touch targets
 
 **Status:** Done
 
 ### Goal
 
-One command that looks through the whole project for things to tidy, and fixes only what Lauren chooses. It is adapted from the skill used on her Udemy course.
+Make EthiChat easier to use with a keyboard and on a touch screen, by fixing two accessibility problems found in a code scan of `src/components`.
 
 ### Requirements
 
-- [x] `.claude/skills/cleanup/SKILL.md` exists, and only runs when Lauren types `/cleanup`
-- [x] `/cleanup` or `/cleanup check` gives a numbered report and changes nothing
-- [x] `/cleanup run` (or `fix`) gives the same report, asks which numbers to fix, waits, then fixes only those
-- [x] Checks the code for leftover `console.log`, unused imports, old TODO comments, unused files, and `@ts-ignore` comments that may no longer be needed
-- [x] Checks that the history in this file runs from oldest to newest, and that the files in `context/` match the real project
-- [x] Checks that `.env.example` lists every variable name the code uses, without opening any other `.env` file
-- [ ] Asks before deleting any file, and runs lint, tests and build after any fix (the checks ran each time; the rule about asking was made clearer after an empty folder was deleted without a separate question, and the new version has not been tried)
-- [x] `check` and `run` both tried on EthiChat
+- [x] Answer buttons, "Still to answer" links, main buttons and the logo show a full-strength purple outline when reached with the Tab key
+- [x] "Why does this matter?", the "Still to answer" links and the logo are at least 44px high
+- [x] "Still to answer" links stay compact when printed
+- [ ] The outline shows in Windows high-contrast mode (not tested: it should, because it is now a real outline and not a glow)
 
 ### Out of scope (later features)
 
-- Fixing what `/cleanup` finds, apart from what is needed to try `run`
-- The `/research` and `/list-components` skills
-- Subagents for accessibility and privacy reviews
-- Neon's MCP server, on the development branch only
+- The other suggestions from the scan (see Notes)
+- The `code-scanner` agent, which has its own branch, `feature/code-scanner-agent`
 
 ### Notes
 
-- Different from the course version: it compared `.env` with `.env.production`. EthiChat's rules say AI tools never read those files, so this compares the code with `.env.example` instead. It can't tell whether a variable is missing from Vercel or GitHub: Lauren checks that herself
-- `/feature load` and `/feature start` were tried for the first time on this feature, and both worked
-- Still to check: that `/feature` and `/cleanup` appear in the menu, that `/cleanup` runs its searches without asking after its permissions were narrowed, and that it offers a `chore/cleanup` branch on `main`
+- The old outline was half-strength purple, about 2.4:1 against the background. The minimum is 3:1, and full strength is about 7:1
+- Follow-ups from the scan: move `getStatus` in `ValueOverview.tsx` into `src/lib/` with a test; show a message if a review can't be saved in the browser; take the value names in `Intro.tsx` from `questions.json`
+- Still to check from `/cleanup`: that `/feature` and `/cleanup` appear in the menu, that `/cleanup` runs its searches without asking after its permissions were narrowed, that it offers a `chore/cleanup` branch on `main`, and that it asks before deleting any file
 - From automatic deployment: before sign-in (Phase 4), make the website wait for the migration. At the moment both start at the same time, which is safe only while no page uses the database
 - Vercel's Web Analytics and Speed Insights stay off, to match the GDPR rules
 
@@ -61,3 +55,4 @@ One command that looks through the whole project for things to tidy, and fixes o
 - **2026-12-29:** `/finish-feature` skill written, the first piece of Phase 3. Its steps were followed by hand to finish this feature, because the command did not load in the session that made it. Still to do: type the command in a new session and check that it runs.
 - **2026-12-29:** `/feature` skill done, replacing `/finish-feature`: load, start, review, explain and complete, adapted from a skill on Lauren's Udemy course. `review` found that `load` could edit an out-of-date file, so it now gets the latest `main` first. Still to do: check that it appears in the menu, and try `load` and `start` on the next feature.
 - **2026-12-29:** `/cleanup` skill done, adapted from a skill on Lauren's Udemy course: `check` reports, and `run` fixes only what Lauren chooses. It compares the code with `.env.example`, because AI tools never read the other `.env` files. Trying it out corrected the project overview (database, sign-in roles, folders), the coding standards and the screenshot names.
+- **2026-12-29:** Accessibility fixes done, after a code scan of `src/components`: full-strength focus outlines on buttons and links, and touch targets of at least 44px for the advice button, "Still to answer" links and logo. Measured in Chrome. Still to do: check the outlines in Windows high-contrast mode.

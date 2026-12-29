@@ -38,7 +38,7 @@ export function AnswerButtons({
           <label
             key={option.value}
             className={cn(
-              "relative flex h-13 min-w-36 cursor-pointer items-center justify-center gap-2 rounded-full border-2 px-6 font-semibold transition-colors duration-150 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 motion-reduce:transition-none",
+              "relative flex h-13 min-w-36 cursor-pointer items-center justify-center gap-2 rounded-full border-2 px-6 font-semibold transition-colors duration-150 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring motion-reduce:transition-none",
               isSelected
                 ? option.selectedStyles
                 : "border-input bg-background/40 text-ink hover:bg-secondary",
