@@ -2,7 +2,7 @@
 
 ## Feature: Question screen
 
-**Status:** In progress
+**Status:** Complete
 
 ### Goal
 
@@ -19,8 +19,8 @@ Fill in the start form, then answer the 17 questions one at a time. No verdict y
 - [x] All three start form fields are required, and "Start review" opens `/review`
 - [x] Tool name shown at the top of the question screen
 - [x] Answers and tool details kept in `sessionStorage`, so a refresh doesn't lose them
-- [ ] Works with the keyboard and on a phone
-- [ ] `npm run lint` and `npm run build` pass
+- [x] Works with the keyboard and on a phone
+- [x] `npm run lint` and `npm run build` pass
 
 ### Out of scope (later features)
 
@@ -46,3 +46,4 @@ Fill in the start form, then answer the 17 questions one at a time. No verdict y
 - **2026-12-28:** Project setup part of "Project setup and theme" done: clean Next.js 16 base with Tailwind, committed as `chore: project base` and pushed to `main`. Theme followed the same day.
 - **2026-12-28:** Theme done: Fraunces and Inter, shadcn/ui with Base UI, EthiChat colours, background gradient and a "Coming soon" page. Some colour names changed to match shadcn/ui (see `project-overview.md`).
 - **2026-12-28:** Start screen (static) done: header, footer, intro, form and leaves, plus a placeholder page at `/register`. Field outlines are darker than in the design, to meet WCAG AA contrast. "Start review" is not connected yet.
+- **2026-12-29:** Question screen done: 17 questions one at a time, answer buttons, advice, progress bar, and the start form connected. The review is kept in `sessionStorage`. Starting a new review replaces the current one without a warning. Results are still a "coming soon" message.

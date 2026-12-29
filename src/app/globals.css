@@ -50,6 +50,17 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* The page gradient, mirrored: the question screen has its sunrise on the left. */
+@utility bg-sunrise-left {
+  background: radial-gradient(
+      120% 80% at 0% 0%,
+      var(--sunrise) 0%,
+      var(--blush) 32%,
+      var(--background) 62%
+    )
+    no-repeat;
+}
+
 @layer base {
   h1,
   h2,

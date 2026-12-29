@@ -12,6 +12,8 @@ type PageShellProps = {
   decoration?: ReactNode;
   /** A narrower page, for screens with a single column. */
   narrow?: boolean;
+  /** Moves the sunrise from the top right to the top left. */
+  sunriseLeft?: boolean;
   children: ReactNode;
 };
 
@@ -21,12 +23,13 @@ export function PageShell({
   headerContent,
   decoration,
   narrow = false,
+  sunriseLeft = false,
   children,
 }: PageShellProps) {
   return (
     // "isolate" keeps the artwork behind this page's content, but in front of
     // the background gradient.
-    <div className="relative isolate">
+    <div className={cn("relative isolate", sunriseLeft && "bg-sunrise-left")}>
       {decoration}
       <div
         className={cn(

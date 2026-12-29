@@ -11,6 +11,7 @@ import type { Review } from "@/types/review";
 import { NoReview } from "./NoReview";
 import { ProgressBar } from "./ProgressBar";
 import { QuestionCard } from "./QuestionCard";
+import { QuestionLeaves } from "./QuestionLeaves";
 import { ReviewFinished } from "./ReviewFinished";
 
 const questions: Question[] = questionData;
@@ -23,7 +24,11 @@ export function ReviewFlow() {
 
   // "undefined" lasts for a moment while the page loads, so show no message.
   if (!review) {
-    return <PageShell narrow>{review === null && <NoReview />}</PageShell>;
+    return (
+      <PageShell narrow sunriseLeft decoration={<QuestionLeaves />}>
+        {review === null && <NoReview />}
+      </PageShell>
+    );
   }
 
   const { answers, currentIndex } = review;
@@ -52,6 +57,8 @@ export function ReviewFlow() {
   return (
     <PageShell
       narrow
+      sunriseLeft
+      decoration={<QuestionLeaves />}
       headerTitle={
         <p className="min-w-0 text-[0.9375rem] wrap-anywhere text-muted-foreground">
           Reviewing:{" "}
