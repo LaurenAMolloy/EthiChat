@@ -4,9 +4,11 @@ import { PrismaClient } from "@/generated/prisma/client";
 // Server code only: never import this file in a "use client" component.
 
 function createClient() {
-  const adapter = new PrismaNeon({
-    connectionString: process.env.DATABASE_URL,
-  });
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error("DATABASE_URL is not set. See .env.example.");
+  }
+  const adapter = new PrismaNeon({ connectionString });
   return new PrismaClient({ adapter });
 }
 
