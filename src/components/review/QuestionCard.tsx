@@ -1,6 +1,7 @@
 import { useState, type Ref } from "react";
 import { Panel } from "@/components/layout/Panel";
 import { Button } from "@/components/ui/button";
+import { isConcern } from "@/lib/verdict";
 import type { Answer } from "@/types/answer";
 import type { Question } from "@/types/question";
 import { AdviceBox } from "./AdviceBox";
@@ -29,14 +30,14 @@ export function QuestionCard({
 }: QuestionCardProps) {
   // Starts open if you come back to a question that raised a concern.
   const [isAdviceOpen, setIsAdviceOpen] = useState(
-    answer !== undefined && answer !== question.safe_answer,
+    isConcern(question, answer),
   );
 
   function handleAnswer(newAnswer: Answer) {
     onAnswer(newAnswer);
     // Open the advice for a concern. A safe answer leaves it as it is, so it
     // never disappears while someone is reading it.
-    if (newAnswer !== question.safe_answer) {
+    if (isConcern(question, newAnswer)) {
       setIsAdviceOpen(true);
     }
   }

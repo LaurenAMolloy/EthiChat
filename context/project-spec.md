@@ -45,6 +45,7 @@ The panel answers questions about one tool. Each answer is Yes, No or Not sure.
 - One question at a time, with a progress bar and "Why does this matter?"
 - Advice opens automatically when an answer raises a concern
 - Answers can be changed before saving
+- A red line never stops the review: the panel can always carry on, so they get an overview of the tool across all the human values
 
 ### B. Verdict
 
@@ -53,6 +54,8 @@ The verdict follows these rules, in order:
 1. Any red-line question answered No or Not sure → **Not yet**
 2. Any question unanswered → **Review incomplete**
 3. Count concerns (No + Not sure): 0 = **Go ahead**, 1–2 = **Use with caution**, 3+ = **Not yet**
+
+A red line that is skipped, not answered, counts as unanswered (rule 2). The verdict is only shown at the end, not while answering.
 
 The rules stay the same whichever question set is used. A school can mark which of its questions are red lines.
 
