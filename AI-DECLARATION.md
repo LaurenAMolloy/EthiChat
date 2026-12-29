@@ -14,6 +14,7 @@ This web app is being developed with the help of Claude (Anthropic, 2026), a gen
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Updated the build order in the project notes; wrote the verdict rules in TypeScript, with automatic tests | Proposed the new build order; provided and confirmed the verdict rules; decided a red line should never stop the panel seeing the other questions |
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Planned and built the results screen: verdict banner, overview by value, red lines, answers with advice, and print styles; noticed that question 16's advice asked for names, against the GDPR rules | Provided the design; asked for an overview across all the human values; approved the plan, each step and the change to question 16's wording |
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Explained GitHub Actions; planned and wrote the workflow that runs lint, tests and build on every pull request | Asked for the explanation; chose to include the checks; approved the plan |
+| 29 Dec 2026 | Claude Code (Opus 5.6) | Planned the database; installed Prisma; wrote the first three tables, the connection code and a made-up example; ran the first migration on the development database | Approved the plan and packages; chose to add tables only as they are needed; set up Neon in Frankfurt; approved the SQL before it ran |
 
 ## Reference
 
