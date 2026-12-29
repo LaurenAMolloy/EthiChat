@@ -12,9 +12,9 @@ When a pull request is merged into `main`, the website updates itself and any ne
 
 - [x] `.github/workflows/migrate.yml` runs migrations after a merge into `main`
 - [x] `vercel.json` sets the server region to Frankfurt, and `package.json` sets Node 26
-- [ ] Production connection string saved in GitHub, for `main` only
+- [x] Production connection string saved in GitHub, for `main` only
 - [ ] `production` has the three tables and no example data
-- [ ] Website live on Vercel, and checked on a laptop and a phone
+- [ ] Website live on Vercel, and checked on a laptop and a phone (live at https://ethichat.vercel.app; laptop and phone-sized window checked, a real phone still to do)
 - [ ] A small change merged into `main` appears online by itself
 
 ### Out of scope (later features)
@@ -25,7 +25,7 @@ When a pull request is merged into `main`, the website updates itself and any ne
 
 - Prisma advises against running migrations inside Vercel's build, so GitHub Actions does it
 - Before sign-in (Phase 4), make the website wait for the migration. At the moment both start at the same time, which is safe only while no page uses the database
-- Vercel's Web Analytics stays off, to match the GDPR rules
+- Vercel's Web Analytics and Speed Insights stay off, to match the GDPR rules
 
 ---
 
