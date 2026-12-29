@@ -260,7 +260,7 @@ Each phase leaves the app working, and builds on the one before.
 **Phase 1: Prototype (no database) (done)**
 Start screen, questions, verdict rules with Vitest tests, results. Uses the default questions from a file.
 
-**Phase 2: Database and CI/CD**
+**Phase 2: Database and CI/CD (done)**
 - Neon + Prisma with the first migration, and separate Neon branches for development and production
 - GitHub Actions runs lint, tests and build on every pull request; `main` only takes changes that pass
 - Automatic deployment from `main`, with migrations applied as part of it (`prisma migrate deploy`)
