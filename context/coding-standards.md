@@ -55,7 +55,7 @@
 
 - Secrets only in `.env.local`, never committed, never read or printed by AI tools. Keep `.env.example` up to date.
 - No analytics, tracking or third-party scripts.
-- Check the user is a signed-in panel member in every Server Action that writes data.
+- In every Server Action that writes data, check that the user is signed in and that their role (admin, panel member or staff) allows it.
 
 ## Git
 

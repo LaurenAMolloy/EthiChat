@@ -94,14 +94,15 @@ Modelled on the Amsterdam and Helsinki algorithm registers and the UK Algorithmi
 | Tier            | For            | Shows                                                                 |
 | --------------- | -------------- | --------------------------------------------------------------------- |
 | **Public card** | Families       | Plain-language summary, purpose, year groups, status, conditions, review dates |
-| **Panel view**  | Panel, leaders | Full answers, red lines, conditions, sign-off role                    |
+| **Panel view**  | Panel, leaders, staff | Full answers, red lines, conditions, sign-off role                    |
 
 - Next review date = 12 months after the review, can be set earlier (vendor changes its terms)
 - **Review overdue** is worked out from the next review date, never stored
 
 ### E. Authentication
 
-- NextAuth v5, panel members only
+- NextAuth v5 with Google, by invitation only
+- Three roles: **admin**, **panel member** and **staff** (staff can view the panel register and request reviews)
 - Public register needs no sign-in
 
 ### F. AI-Drafted Summary for Families (later feature)
@@ -144,13 +145,13 @@ Run with `npm run eval`. It calls the API, so it is run by hand, not on every bu
 
 ```mermaid
 erDiagram
-    USER ||--o{ REVIEW : starts
+    SCHOOL ||--o{ REVIEW : has
+    SCHOOL ||--o{ REGISTER_ENTRY : has
     REVIEW ||--o| REGISTER_ENTRY : becomes
 
-    USER {
+    SCHOOL {
         string id PK
-        string email
-        string role
+        string name
         datetime createdAt
     }
 
@@ -159,10 +160,11 @@ erDiagram
         string toolName
         string purpose
         string reviewedByRole
+        int questionSetVersion
         json answers
         enum verdict
         datetime createdAt
-        string userId FK
+        string schoolId FK
     }
 
     REGISTER_ENTRY {
@@ -177,86 +179,23 @@ erDiagram
         date dateReviewed
         date nextReviewDate
         string vendorTermsNote
-        boolean summaryAiDrafted
         datetime createdAt
         datetime updatedAt
+        string schoolId FK
         string reviewId FK
     }
 ```
 
-### Prisma Schema (draft)
+### Prisma Schema
 
-> Prisma 7 changed how the generator and database URL are set up. Fetch the latest Prisma docs before creating the schema; the models below are the part that matters.
+The real tables are in [prisma/schema.prisma](../prisma/schema.prisma). That file is always right, so it isn't copied here.
 
-```prisma
-// prisma/schema.prisma
+Tables are added only when a feature needs them. Still to come, as described in `project-spec.md`:
 
-enum Verdict {
-  GO_AHEAD
-  USE_WITH_CAUTION
-  NOT_YET
-  INCOMPLETE
-}
-
-enum RegisterStatus {
-  APPROVED
-  APPROVED_WITH_CONDITIONS
-  NOT_YET
-}
-
-// Panel members only. No names: email and role.
-model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  role      String   // e.g. "AI lead"
-  createdAt DateTime @default(now())
-
-  reviews Review[]
-
-  @@map("users")
-}
-
-model Review {
-  id             String   @id @default(cuid())
-  toolName       String
-  purpose        String   @db.Text
-  reviewedByRole String   // e.g. "AI review panel"
-  answers        Json     // { "1": "yes", "2": "no", ... }
-  verdict        Verdict
-  createdAt      DateTime @default(now())
-
-  userId String?
-  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
-
-  registerEntry RegisterEntry?
-
-  @@index([createdAt])
-  @@map("reviews")
-}
-
-model RegisterEntry {
-  id              String         @id @default(cuid())
-  toolName        String
-  purpose         String         @db.Text
-  publicSummary   String         @db.Text
-  ownerRole       String
-  yearGroups      String
-  status          RegisterStatus
-  conditions      String?        @db.Text
-  dateReviewed    DateTime       @db.Date
-  nextReviewDate  DateTime       @db.Date
-  vendorTermsNote  String?
-  summaryAiDrafted Boolean        @default(false) // shown on the public card
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
-
-  reviewId String @unique
-  review   Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
-
-  @@index([nextReviewDate])
-  @@map("register_entries")
-}
-```
+- The sign-in tables and invitations (Phase 4)
+- Review requests (Phase 5)
+- Policy documents and question sets (Phase 6)
+- `summaryAiDrafted` on the register entry (Phase 7)
 
 ---
 
@@ -298,12 +237,12 @@ flowchart TB
 | **Framework**      | Next.js 16 / React 19       | SSR pages, Server Actions, single codebase  |
 | **Language**       | TypeScript                  | Type safety throughout                      |
 | **Database**       | Neon PostgreSQL             | Serverless Postgres                         |
-| **ORM**            | Prisma 7                    | Fetch latest docs before setting up         |
-| **Authentication** | NextAuth v5                 | Panel members only                          |
+| **ORM**            | Prisma 7                    | Set up; check latest docs before changing it |
+| **Authentication** | NextAuth v5                 | Google, invite only: admin, panel, staff    |
 | **Styling**        | Tailwind CSS v4 + shadcn/ui | Themed to match the design prototype        |
 | **Icons**          | Lucide React                | Leaf, ShieldCheck, Lock, Scale, etc.        |
 | **AI (later)**     | Claude API (Anthropic)      | Drafts public summaries; server-side only   |
-| **Tests**          | Vitest                      | Verdict rules and date helpers              |
+| **Tests**          | Vitest                      | Verdict rules, question groups; dates later |
 
 ### Important Development Notes
 
@@ -341,7 +280,7 @@ flowchart TB
 | --------------------------------------------------------- | -------------------------------------- |
 | Never store student names or any student personal data    | The app is about tools, not children   |
 | Record **roles**, never people's names, in the register   | The register is public                 |
-| Panel accounts: email and role only                       | Data minimisation                      |
+| Staff accounts: email, role and school only               | Data minimisation                      |
 | No analytics, tracking or third-party scripts             | Families' and staff's privacy          |
 | `.env` files never committed or read by AI tools          | Protects the database connection       |
 | AI calls send only tool information, from the server      | No personal data leaves the school     |
@@ -478,10 +417,13 @@ Load with `next/font/google`.
 
 ```
 ethichat/
+├── .claude/skills/           # feature, cleanup
+├── .github/workflows/        # checks and database migrations
 ├── context/                  # these planning files
 │   └── screenshots/
 ├── prisma/
 │   ├── schema.prisma
+│   ├── seed.ts               # made-up example data
 │   └── migrations/
 ├── src/
 │   ├── app/
@@ -489,25 +431,27 @@ ethichat/
 │   │   ├── review/page.tsx       # questions + results
 │   │   ├── register/
 │   │   │   ├── page.tsx          # public cards
-│   │   │   └── [id]/page.tsx     # panel view
-│   │   ├── (auth)/login/
+│   │   │   └── [id]/page.tsx     # panel view (later)
+│   │   ├── (auth)/login/         # (later)
 │   │   ├── layout.tsx
 │   │   └── globals.css
 │   ├── components/
 │   │   ├── ui/                   # shadcn components
 │   │   ├── review/               # QuestionCard, AnswerButtons, AdviceBox, ProgressBar
-│   │   ├── results/              # VerdictBanner, RedLines, AnswerTable
-│   │   ├── register/             # RegisterCard, StatusBadge
+│   │   ├── results/              # VerdictBanner, RedLinesNotMet, AnswersByValue
+│   │   ├── register/             # RegisterCard, StatusBadge (later)
 │   │   └── layout/               # Header, Footer, LeafDecoration
 │   ├── data/
 │   │   ├── questions.json
 │   │   └── eval-reviews.json     # example reviews for evals (later)
+│   ├── hooks/                    # useReview, useHydrated
 │   ├── lib/
 │   │   ├── verdict.ts            # verdict rules (+ verdict.test.ts)
-│   │   ├── dates.ts              # next review date helpers
+│   │   ├── groups.ts             # groups questions by value (+ groups.test.ts)
+│   │   ├── dates.ts              # next review date helpers (later)
 │   │   ├── summary.ts            # AI draft summary (later) + summary.eval.ts
 │   │   ├── prisma.ts
-│   │   └── auth.ts
+│   │   └── auth.ts               # sign-in (later)
 │   └── types/
 ├── public/
 ├── AI-DECLARATION.md
