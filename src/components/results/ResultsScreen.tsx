@@ -1,8 +1,10 @@
 import { Printer } from "lucide-react";
+import Link from "next/link";
 import type { Ref } from "react";
 import { PageShell } from "@/components/layout/PageShell";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { countAnswers, groupQuestions } from "@/lib/groups";
+import { cn } from "@/lib/utils";
 import { getVerdict, isConcern } from "@/lib/verdict";
 import type { Question } from "@/types/question";
 import type { Review } from "@/types/review";
@@ -89,6 +91,21 @@ export function ResultsScreen({
             <Printer aria-hidden="true" />
             Print result
           </Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-7 print:hidden">
+          <Link
+            href="/"
+            aria-describedby="review-another-note"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "pill" }),
+              "border-2 border-primary text-primary hover:text-primary",
+            )}
+          >
+            Review another tool
+          </Link>
+          <p id="review-another-note" className="text-muted-foreground">
+            Print this result first if you want to keep it.
+          </p>
         </div>
       </div>
     </PageShell>
