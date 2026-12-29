@@ -2,7 +2,7 @@
 
 ## Feature: Automatic deployment
 
-**Status:** In progress
+**Status:** Done (one check to repeat, see Requirements)
 
 ### Goal
 
@@ -13,8 +13,8 @@ When a pull request is merged into `main`, the website updates itself and any ne
 - [x] `.github/workflows/migrate.yml` runs migrations after a merge into `main`
 - [x] `vercel.json` sets the server region to Frankfurt, and `package.json` sets Node 26
 - [x] Production connection string saved in GitHub, for `main` only
-- [ ] `production` has the three tables and no example data
-- [ ] Website live on Vercel, and checked on a laptop and a phone (live at https://ethichat.vercel.app; laptop and phone-sized window checked, a real phone still to do)
+- [ ] `production` has the three tables and no example data (the migration succeeded, but Neon's Tables page showed an error, so nobody has looked at the tables yet)
+- [x] Website live on Vercel at https://ethichat.vercel.app, and checked on a laptop and a phone
 - [x] A small change merged into `main` appears online by itself (the register page sentence, 29 December)
 
 ### Out of scope (later features)
@@ -48,3 +48,4 @@ When a pull request is merged into `main`, the website updates itself and any ne
 - **2026-12-29:** `Protect Main` rule turned on in GitHub: changes to `main` need a pull request and passing checks.
 - **2026-12-29:** Database done: Neon in Frankfurt, Prisma 7, the first migration (School, Review, RegisterEntry) and a made-up example, on the `development` branch only. No page uses it yet. The NextAuth tables come with sign-in, in Phase 4.
 - **2026-12-29:** Two small improvements after testing the live site: "Start review" shows a leaf and "Getting ready…" until the page's JavaScript has loaded (`useHydrated`), and the results end with "Review another tool". The next review still replaces the current one, so a note suggests printing first.
+- **2026-12-29:** Automatic deployment done, which completes Phase 2. The website is live at https://ethichat.vercel.app and updates itself after a merge into `main`, and GitHub Actions runs new migrations on `production`. Still to look at: the `production` tables, once Neon's Tables page loads.
