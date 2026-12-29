@@ -20,7 +20,7 @@ const questions: Question[] = questionData;
 const groupNames = groupQuestions(questions).map((group) => group.principle);
 
 export function ReviewFlow() {
-  const review = useReview();
+  const review = useReview(questions.length);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [saveFailed, setSaveFailed] = useState(false);
 

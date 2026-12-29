@@ -15,7 +15,7 @@ export default function Home() {
           href="/register"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "h-10 rounded-full bg-card/70 px-4.5 text-[0.9375rem] text-primary hover:text-primary",
+            "h-11 rounded-full bg-card/70 px-4.5 text-[0.9375rem] text-primary hover:text-primary",
           )}
         >
           View the AI register

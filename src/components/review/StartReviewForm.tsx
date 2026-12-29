@@ -56,6 +56,9 @@ export function StartReviewForm() {
     });
     setSaveFailed(!isSaved);
     if (isSaved) {
+      // Next.js keeps this page in the background, so without this the next
+      // review would start with this tool's details already filled in.
+      form.reset();
       router.push("/review");
     }
   }
