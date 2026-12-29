@@ -12,9 +12,9 @@ EthiChat has a working database with its first tables and one made-up example. N
 
 - [x] Prisma 7 installed, with three tables in `prisma/schema.prisma`: School, Review and RegisterEntry
 - [x] `src/lib/prisma.ts` for connecting the app, and `.env.example` with blank values
-- [ ] Neon project in an EU region, with a `development` branch
-- [ ] First migration run on `development`, after Lauren approves the SQL
-- [ ] Example review and register entry added and read back
+- [x] Neon project in an EU region, with a `development` branch
+- [x] First migration run on `development`, after Lauren approves the SQL
+- [x] Example review and register entry added and read back
 - [ ] GitHub's checks pass without a database password
 
 ### Out of scope (later features)
@@ -27,6 +27,7 @@ EthiChat has a working database with its first tables and one made-up example. N
 - Tables are added only when a feature needs them, so there are fewer than in `project-spec.md`
 - Prisma stays on version 7, because its matching parts are not all on 8 yet
 - `npm install` also runs `prisma generate`, which writes the database code in `src/generated/`. After changing the schema, run `npx prisma generate`
+- `npx prisma db seed` adds the made-up example. It is safe to run again, but only on `development`
 
 ---
 
