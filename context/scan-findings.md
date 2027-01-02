@@ -1,6 +1,16 @@
 # Code Scan Findings
 
-The full list from the first `code-scanner` scan of the whole project, on 29 December 2026. Tick each one off when it is fixed, or note why it was left.
+What Claude Code's agents have found in EthiChat. Tick each one off when it is fixed, or note why it was left.
+
+- [Whole-project code scan](#whole-project-code-scan-29-december-2026), 29 December 2026
+- [Accessibility review](#accessibility-review-2-january-2027), 2 January 2027
+- [Privacy review](#privacy-review-2-january-2027), 2 January 2027
+
+---
+
+# Whole-project code scan, 29 December 2026
+
+The full list from the first `code-scanner` scan of the whole project.
 
 The agent found these by reading the code. The three warnings were then checked and fixed. **The suggestions have not been checked**, so confirm each one before changing anything. Line numbers are from the day of the scan and may have moved.
 
@@ -46,3 +56,69 @@ The agent reported no problems with:
 - Unused variables or imports, unexplained numbers, file structure and naming
 
 It could not run lint, tests, the build or the app.
+
+---
+
+# Accessibility review, 2 January 2027
+
+The first `accessibility-reviewer` scan of `src/app` and `src/components`. Each finding says how far it has been checked. Line numbers are from the day of the scan and may have moved.
+
+**Agent's result:** 0 critical, 2 warnings, 7 suggestions, 5 to check. A2 was first listed as "needs checking", and turned out to be a real problem.
+
+## Fix first
+
+- [ ] **A1. A field with an error looks the same whether or not you are in it.** `src/components/ui/input.tsx`, line 11; `src/components/ui/textarea.tsx`, line 9. The red error style replaces the focus style, so only the text cursor shows where you are. Affects people using a keyboard. Fix: add a real focus outline to `fieldStyles` in `StartReviewForm.tsx`. *Confirmed in Chrome.*
+- [ ] **A2. The keyboard loses its place after "Start review".** `src/components/review/StartReviewForm.tsx`, line 68. The questions page opens with nothing focused, so the next Tab goes to the logo. Affects people using a keyboard or screen reader. Fix: move focus to the first question. Check "Review another tool" and "Start a review" too. *Confirmed in Chrome for "Start review" only.*
+
+## Suggestions
+
+- [ ] **A3. Focus on a field is faint in Windows high-contrast mode.** Same lines as A1. Only the thin border changes colour. The agent called this a warning, because it expected no change at all. The fix for A1 solves it too. *Checked in Chrome's simulation, not in Windows.*
+- [ ] **A4. "Red line" isn't read out when a new question appears.** `src/components/review/QuestionCard.tsx`, lines 50-68. The tags come before the heading that gets focus. Fix: link them to the heading with `aria-describedby`. *Confirmed in the code.*
+- [ ] **A5. The results page only announces the tool's name.** `src/components/results/ResultsScreen.tsx`, lines 53-62. Fix: put "Review result" inside the `<h1>`. *Confirmed in the code.*
+- [ ] **A6. The browser tab still says "Review questions" on the results.** `src/app/review/page.tsx`, line 5. It may also become the name of a saved PDF. Fix: change the title while the results show. *Confirmed in the code.*
+- [ ] **A7. The advice opens above its button.** `src/components/review/AdviceBox.tsx`, lines 16-37. It is announced, but comes before the button in reading order. Fix: put the button first. *Confirmed in the code.*
+- [ ] **A8. The form doesn't say that every field is required.** `src/components/review/StartReviewForm.tsx`, line 106. Screen readers are told, but nothing shows on the page. Fix: add "All fields are required." *Confirmed in the code.*
+- [ ] **A9. A second failed save may not be read out.** `src/components/review/ReviewFlow.tsx`, line 43; `src/components/review/StartReviewForm.tsx`, lines 42-63. The message stays the same, so a screen reader may say nothing. Fix: clear the message before trying again. *Not checked.*
+- [ ] **A10. The page language could be British English.** `src/app/layout.tsx`, line 25. Fix: `lang="en-GB"`. *Confirmed in the code.*
+
+## Still to check by hand
+
+- [ ] The "couldn't save" message never hides the focused control at 200% and 400% zoom (`ReviewFlow.tsx`, line 49)
+- [ ] Buttons and answers fit on a 320px screen with text at 200% (`button.tsx`, line 6; `AnswerButtons.tsx`, line 41)
+- [ ] The progress bar in high-contrast mode (`ProgressBar.tsx`, lines 36-41)
+- [ ] Lists are read as lists by VoiceOver in Safari (`AnswersByValue.tsx`, line 21; `ValueOverview.tsx`, line 28; `Intro.tsx`, line 28)
+- [ ] A real screen reader, contrast over the gradient and leaves, and whether a saved PDF can be read by a screen reader
+
+---
+
+# Privacy review, 2 January 2027
+
+The first `privacy-reviewer` scan of the app code, database files, GitHub workflows, settings and `.env.example`. It checks EthiChat's own rules, and doesn't give legal advice.
+
+**Agent's result:** 0 critical, 0 warnings, 2 suggestions, 2 to check. It found no student data, secrets or tracking.
+
+## Suggestions
+
+- [ ] **P1. The privacy note isn't quite accurate.** `src/components/review/StartReviewForm.tsx`, lines 148-149. It says EthiChat only records information about the tool, but the role is kept too. It also doesn't ask staff to leave out their own name. Fix: reword it. *Confirmed in the code.*
+- [ ] **P2. A finished review stays in the browser tab.** `src/hooks/useReview.ts`, lines 7 and 22; `src/components/results/ResultsScreen.tsx`, lines 96-108. It stays until the tab is closed or a new review starts, so the next person at a shared computer could open it. Fix: add a "Clear this review" button. *Confirmed in the code.*
+
+## Needs checking
+
+- [ ] **P3. The browser may suggest what was typed before.** `src/components/review/StartReviewForm.tsx`, lines 87-98. Check in Chrome, Edge and Safari. Fix, if it does: add `autoComplete: "off"`. *Not checked.*
+- [x] **P4. The `cn` package has an unfamiliar name.** `package.json`, line 18. No problem found: its details point to shadcn's own GitHub project, it joins class names, and a search of its code found nothing that sends data.
+
+## What the app holds now
+
+| Data | Where it is kept | Who can see it |
+|---|---|---|
+| Tool name, purpose, role, answers, start time and place in the review | One browser tab (`sessionStorage`) | Anyone using that tab |
+| The same, if printed or saved as a PDF | Paper or a file | Whoever has the copy |
+| Made-up example school, review and register entry | The `development` database | Anyone with access to it |
+
+No page uses the database yet.
+
+## Questions for a person
+
+- **Settings:** are Web Analytics and Speed Insights still off in Vercel? Who has access to Neon? Is the GitHub `production` environment limited to `main`?
+- **For a school's data protection lead:** should the website's hosting logs, which usually include visitors' IP addresses, be in the "How data is used" table?
+- **For a school's data protection lead:** if only one person has a certain role, does naming it on a public register identify them?
