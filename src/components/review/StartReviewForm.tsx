@@ -20,8 +20,10 @@ import {
 import { FieldError } from "./FieldError";
 import { SaveError } from "./SaveError";
 
+// The outline shows which field you are in. It sits outside the border, so it
+// still shows when the border is red for an error, and in high-contrast mode.
 const fieldStyles =
-  "rounded-2xl bg-background/40 px-4 text-base md:text-[0.9375rem]";
+  "rounded-2xl bg-background/40 px-4 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid md:text-[0.9375rem]";
 const labelStyles = "mb-2 text-[0.9375rem] font-semibold text-ink";
 
 type FieldName = keyof StartReviewInput;
@@ -102,6 +104,9 @@ export function StartReviewForm() {
       <h2 id="start-review-heading" className="text-[1.625rem]">
         Start a review
       </h2>
+      <p className="mt-1.5 text-sm text-muted-foreground">
+        All fields are required.
+      </p>
       {/* noValidate turns off the browser's own pop-ups, so ours show instead. */}
       <form onSubmit={startReview} noValidate className="mt-4 space-y-4.5">
         <div>
@@ -145,8 +150,9 @@ export function StartReviewForm() {
           id="privacy-note"
           className="rounded-2xl bg-muted/70 px-3.5 py-3 text-sm leading-normal text-muted-foreground"
         >
-          Please don&apos;t enter student names or personal data. EthiChat only
-          records information about the tool.
+          Please don&apos;t enter anyone&apos;s name or personal data, including
+          your own. EthiChat only keeps details of the tool, your answers and
+          your role.
         </p>
         {saveFailed && <SaveError />}
         {/* On a slow connection the page shows before its JavaScript arrives,

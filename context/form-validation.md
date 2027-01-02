@@ -69,7 +69,7 @@ export type StartReviewInput = z.infer<typeof startReviewSchema>;
 
 ## Privacy
 
-- Every form with free-text fields shows a privacy note asking people not to enter student names or personal data. One note is enough for a short form, if `aria-describedby` links it to every free-text field
+- Every form with free-text fields shows a privacy note asking people not to enter anyone's name or personal data, including their own. It also says what is kept. One note is enough for a short form, if `aria-describedby` links it to every free-text field
 - Keep text limits short; they reduce the chance of personal details being pasted in
 - Never log raw form input to the console or server logs
 

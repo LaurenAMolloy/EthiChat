@@ -50,15 +50,15 @@ export function ResultsScreen({
         </p>
       }
     >
-      <p className="text-sm font-semibold tracking-wider text-primary uppercase">
-        Review result
-      </p>
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-        className="mt-2 text-4xl wrap-anywhere outline-none sm:text-5xl"
-      >
-        {review.toolName}
+      {/* Both lines are in the heading, so screen readers say this is the
+          result, and not only the tool's name. */}
+      <h1 ref={headingRef} tabIndex={-1} className="outline-none">
+        <span className="block font-sans text-sm font-semibold tracking-wider text-primary uppercase">
+          Review result
+        </span>{" "}
+        <span className="mt-2 block text-4xl wrap-anywhere sm:text-5xl">
+          {review.toolName}
+        </span>
       </h1>
       <p className="mt-3 text-lg wrap-anywhere">{review.purpose}</p>
       <div className="mt-7 space-y-7">

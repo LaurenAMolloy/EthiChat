@@ -89,6 +89,12 @@
     @apply border-border outline-ring;
   }
 
+  /* FocusOnNavigation moves focus to the main heading. It can't be pressed, so
+     an outline would make it look like a button. */
+  h1:focus {
+    outline: none;
+  }
+
   body {
     @apply min-h-dvh bg-background text-foreground;
     background-image: radial-gradient(
