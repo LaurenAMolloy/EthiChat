@@ -1,42 +1,43 @@
 # Current Feature
 
-## Feature: Form validation with Zod
+## Feature: Accessibility and privacy subagents
 
 **Status:** Done
 
 ### Goal
 
-Check the "Start a review" form with Zod, and show clear errors under each field. This sets the pattern for every later form. The full rules are in `form-validation.md`.
+Two subagents that read the code and report problems, without changing anything: one checks accessibility and one checks privacy. They check EthiChat's own rules, so they can review sign-in when it is built.
 
 ### Requirements
 
-- [x] Zod is installed, after Lauren says yes
-- [x] `startReviewSchema` and its type are in `src/lib/validation/review.ts`
-- [x] Spaces at each end are trimmed, and the limits are 100 characters for the tool name, 500 for the purpose and 60 for the role
-- [x] Each error shows under its field in plain UK English, replacing the browser's own pop-up messages
-- [x] Errors are linked with `aria-describedby`, and the keyboard moves to the first field with a problem
-- [x] An error clears once the field is corrected
-- [x] The review doesn't start until every field passes
-- [x] Tests cover a valid example, and each field when it is empty, only spaces, at its limit and over it
-- [x] Checked in a browser, including by keyboard
+- [x] `.claude/agents/accessibility-reviewer.md` and `.claude/agents/privacy-reviewer.md` exist, and Claude Code can start each one by name
+- [x] Both can only read and search files (`Read`, `Glob` and `Grep`), so they can't edit them
+- [x] Both are told never to open `.env` files (`.env.example` is fine), and never to repeat a secret or personal data they find
+- [x] The accessibility reviewer checks real buttons and labels, names on icon buttons, keyboard use and focus outlines, errors linked to their fields, 4.5:1 text contrast, 44px touch targets, meaning shown by more than colour, and reduced motion
+- [x] The privacy reviewer checks for student data, people's names stored instead of roles, tracking or third-party scripts, form input in logs, secrets in the code, and more data collected or sent than the "How data is used" table in `project-spec.md` allows
+- [x] Each report gives the file, line, problem, who it affects and a fix, with the most serious first
+- [x] Each report says what can't be checked by reading code, such as using a real screen reader
+- [x] Each one finds problems planted in a temporary made-up file, which is then deleted
+- [x] Each one is tried on the real project, and its main findings are checked by hand
 
 ### Out of scope (later features)
 
-- Schemas for the other forms: each one is built with its form
-- Checks on the server: they start when the app first saves to the database
-- Moving `parseReview` to Zod: it works and has tests
-- The smaller suggestions from the code scan (full list in `scan-findings.md`)
+- Fixing what they find, unless Lauren asks for it
+- Running them automatically, for example on every pull request
+- Checks in a browser: these agents only read code
+- Legal advice: the privacy reviewer checks EthiChat's own rules, not whether the school meets the law
 
 ### Notes
 
-- The form keeps its one privacy note, which is linked to all three fields, instead of repeating the hint under each one
-- Zod can check how long the role is, but can't tell a role from a person's name. The example in the box has to do that job
+- `code-scanner` already looks for missing accessibility attributes and exposed secrets. These two go deeper, so some findings may appear in both
+- The `.env` rule in an agent is an instruction, not a block. A deny rule in the project's Claude settings would be stronger
+- Findings need checking: `code-scanner` once missed two faint focus outlines, and the accessibility reviewer listed a real problem (A2) as only "needs checking"
+- The findings from both real scans are in `scan-findings.md`. Fix A1 and A2 before sign-in, on their own branch
 - When a second form needs `FieldError`, move it out of the `review/` folder to somewhere shared
-- Not tried yet: a real screen reader such as VoiceOver, and Safari
-- Before sign-in: look at the 4 high-severity `npm audit` warnings. They come from Prisma's command-line tool, not Zod. Don't run `npm audit fix --force`, because it changes Prisma to version 8
+- Not tried yet on the start form: a real screen reader such as VoiceOver, and Safari
+- Before sign-in: look at the 4 high-severity `npm audit` warnings. They come from Prisma's command-line tool. Don't run `npm audit fix --force`, because it changes Prisma to version 8
 - Before sign-in: make the website wait for the migration. At the moment both start at the same time, which is safe only while no page uses the database
 - When a page first uses the database, the build on GitHub may need a `DATABASE_URL`, because `prisma.ts` stops without one
-- The code-scanner's `.env` rule is an instruction, not a block. A deny rule in the project's Claude settings would be stronger. Its findings also need checking
 - Still to check: the focus outlines in Windows high-contrast mode
 - Still to check from `/cleanup`: that `/feature` and `/cleanup` appear in the menu, that `/cleanup` runs its searches without asking after its permissions were narrowed, that it offers a `chore/cleanup` branch on `main`, and that it asks before deleting any file
 - Vercel's Web Analytics and Speed Insights stay off, to match the GDPR rules
@@ -45,8 +46,8 @@ Check the "Start a review" form with Zod, and show clear errors under each field
 
 ## Up next
 
-1. The `/research` and `/list-components` skills (Phase 3)
-2. Subagents for accessibility and privacy reviews (Phase 3)
+1. Fix the two keyboard problems, A1 and A2 in `scan-findings.md`, before sign-in
+2. The `/research` and `/list-components` skills (Phase 3)
 3. Neon MCP server, development branch only (Phase 3)
 4. Sign-in (Phase 4)
 
@@ -72,3 +73,4 @@ Check the "Start a review" form with Zod, and show clear errors under each field
 - **2026-12-29:** `code-scanner` agent done, the first subagent of Phase 3. It reads the code and reports problems, but can't edit files. A scan of `src/components` with its instructions led to the accessibility fixes above, and both scans led to five more fixes, including that a review with no questions is now "Review incomplete". Still to do: try it on the whole project.
 - **2026-12-29:** First `code-scanner` scan of the whole project, and its three warnings fixed: the start form is empty after "Review another tool", a damaged saved review shows "No review in progress" instead of crashing (`parseReview`, with tests), and the "View the AI register" link is 44px high. Checked in Chrome. The 11 smaller suggestions are not done.
 - **2027-01-02:** Form validation with Zod done, the first step of Phase 4. The "Start a review" form checks its three fields with `startReviewSchema` (14 tests), shows each error under its field and moves to the first problem. Checked in Chrome, including by keyboard. Also fixed: a long web link no longer makes the page too wide on a phone. Still to do: try it with a real screen reader and in Safari.
+- **2027-01-02:** `accessibility-reviewer` and `privacy-reviewer` agents done (Phase 3). They read the code and report problems, but can't edit files. Each set of instructions found all nine problems planted in a made-up file. The first scans of the real project found nothing critical, and no student data, secrets or tracking. Still to do: fix the two keyboard problems they led to (A1 and A2 in `scan-findings.md`) before sign-in.

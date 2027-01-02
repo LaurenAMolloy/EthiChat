@@ -418,6 +418,7 @@ Load with `next/font/google`.
 
 ```
 ethichat/
+├── .claude/agents/           # code-scanner, accessibility-reviewer, privacy-reviewer
 ├── .claude/skills/           # feature, cleanup
 ├── .github/workflows/        # checks and database migrations
 ├── context/                  # these planning files
