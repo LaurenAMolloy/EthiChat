@@ -67,22 +67,29 @@ The first `accessibility-reviewer` scan of `src/app` and `src/components`. Each 
 
 ## Fix first
 
-- [ ] **A1. A field with an error looks the same whether or not you are in it.** `src/components/ui/input.tsx`, line 11; `src/components/ui/textarea.tsx`, line 9. The red error style replaces the focus style, so only the text cursor shows where you are. Affects people using a keyboard. Fix: add a real focus outline to `fieldStyles` in `StartReviewForm.tsx`. *Confirmed in Chrome.*
-- [ ] **A2. The keyboard loses its place after "Start review".** `src/components/review/StartReviewForm.tsx`, line 68. The questions page opens with nothing focused, so the next Tab goes to the logo. Affects people using a keyboard or screen reader. Fix: move focus to the first question. Check "Review another tool" and "Start a review" too. *Confirmed in Chrome for "Start review" only.*
+- [x] **A1. A field with an error looks the same whether or not you are in it.** `src/components/ui/input.tsx`, line 11; `src/components/ui/textarea.tsx`, line 9. The red error style replaces the focus style, so only the text cursor shows where you are. Affects people using a keyboard. Fix: add a real focus outline to `fieldStyles` in `StartReviewForm.tsx`. *Confirmed in Chrome.* **Fixed on 2 January 2027:** `fieldStyles` now has a purple outline outside the border.
+- [x] **A2. The keyboard loses its place after "Start review".** `src/components/review/StartReviewForm.tsx`, line 68. The questions page opens with nothing focused, so the next Tab goes to the logo. Affects people using a keyboard or screen reader. Fix: move focus to the first question. Check "Review another tool" and "Start a review" too. *Confirmed in Chrome for "Start review" only.* **Fixed on 2 January 2027:** `FocusOnNavigation` moves focus to the main heading on every page change.
 
 ## Suggestions
 
-- [ ] **A3. Focus on a field is faint in Windows high-contrast mode.** Same lines as A1. Only the thin border changes colour. The agent called this a warning, because it expected no change at all. The fix for A1 solves it too. *Checked in Chrome's simulation, not in Windows.*
-- [ ] **A4. "Red line" isn't read out when a new question appears.** `src/components/review/QuestionCard.tsx`, lines 50-68. The tags come before the heading that gets focus. Fix: link them to the heading with `aria-describedby`. *Confirmed in the code.*
-- [ ] **A5. The results page only announces the tool's name.** `src/components/results/ResultsScreen.tsx`, lines 53-62. Fix: put "Review result" inside the `<h1>`. *Confirmed in the code.*
+- [x] **A3. Focus on a field is faint in Windows high-contrast mode.** Same lines as A1. Only the thin border changes colour. The agent called this a warning, because it expected no change at all. The fix for A1 solves it too. *Checked in Chrome's simulation, not in Windows.* **Fixed on 2 January 2027:** The outline from A1 shows in Chrome's high-contrast simulation. Not tried in Windows.
+- [x] **A4. "Red line" isn't read out when a new question appears.** `src/components/review/QuestionCard.tsx`, lines 50-68. The tags come before the heading that gets focus. Fix: link them to the heading with `aria-describedby`. *Confirmed in the code.* **Fixed on 2 January 2027:** The tags are linked to the heading with `aria-describedby`.
+- [x] **A5. The results page only announces the tool's name.** `src/components/results/ResultsScreen.tsx`, lines 53-62. Fix: put "Review result" inside the `<h1>`. *Confirmed in the code.* **Fixed on 2 January 2027:** Both lines are now inside the `<h1>`.
 - [ ] **A6. The browser tab still says "Review questions" on the results.** `src/app/review/page.tsx`, line 5. It may also become the name of a saved PDF. Fix: change the title while the results show. *Confirmed in the code.*
 - [ ] **A7. The advice opens above its button.** `src/components/review/AdviceBox.tsx`, lines 16-37. It is announced, but comes before the button in reading order. Fix: put the button first. *Confirmed in the code.*
-- [ ] **A8. The form doesn't say that every field is required.** `src/components/review/StartReviewForm.tsx`, line 106. Screen readers are told, but nothing shows on the page. Fix: add "All fields are required." *Confirmed in the code.*
+- [x] **A8. The form doesn't say that every field is required.** `src/components/review/StartReviewForm.tsx`, line 106. Screen readers are told, but nothing shows on the page. Fix: add "All fields are required." *Confirmed in the code.* **Fixed on 2 January 2027:** The form says "All fields are required."
 - [ ] **A9. A second failed save may not be read out.** `src/components/review/ReviewFlow.tsx`, line 43; `src/components/review/StartReviewForm.tsx`, lines 42-63. The message stays the same, so a screen reader may say nothing. Fix: clear the message before trying again. *Not checked.*
 - [ ] **A10. The page language could be British English.** `src/app/layout.tsx`, line 25. Fix: `lang="en-GB"`. *Confirmed in the code.*
 
+## Second scan, after the fixes
+
+The reviewer read the changed files again on 2 January 2027. It agreed that A1, A2, A3, A4, A5 and A8 were fixed, and found one new problem.
+
+- [x] **A11. The fix for A2 crashed the app in Safari 16.4 to 17.3.** `src/components/layout/FocusOnNavigation.tsx`. It used `checkVisibility()`, which older versions of Safari don't have. *Confirmed by removing that feature in Chrome.* **Fixed on 2 January 2027, before it went live:** it now uses `getClientRects()`, which every browser has. Not tried on an older Apple device.
+
 ## Still to check by hand
 
+- [ ] The page heading isn't read twice, or cut off, after moving to another page. Next.js may announce the page as well
 - [ ] The "couldn't save" message never hides the focused control at 200% and 400% zoom (`ReviewFlow.tsx`, line 49)
 - [ ] Buttons and answers fit on a 320px screen with text at 200% (`button.tsx`, line 6; `AnswerButtons.tsx`, line 41)
 - [ ] The progress bar in high-contrast mode (`ProgressBar.tsx`, lines 36-41)
@@ -99,7 +106,7 @@ The first `privacy-reviewer` scan of the app code, database files, GitHub workfl
 
 ## Suggestions
 
-- [ ] **P1. The privacy note isn't quite accurate.** `src/components/review/StartReviewForm.tsx`, lines 148-149. It says EthiChat only records information about the tool, but the role is kept too. It also doesn't ask staff to leave out their own name. Fix: reword it. *Confirmed in the code.*
+- [x] **P1. The privacy note isn't quite accurate.** `src/components/review/StartReviewForm.tsx`, lines 148-149. It says EthiChat only records information about the tool, but the role is kept too. It also doesn't ask staff to leave out their own name. Fix: reword it. *Confirmed in the code.* **Fixed on 2 January 2027:** The note now covers anyone's name, and says the role is kept.
 - [ ] **P2. A finished review stays in the browser tab.** `src/hooks/useReview.ts`, lines 7 and 22; `src/components/results/ResultsScreen.tsx`, lines 96-108. It stays until the tab is closed or a new review starts, so the next person at a shared computer could open it. Fix: add a "Clear this review" button. *Confirmed in the code.*
 
 ## Needs checking

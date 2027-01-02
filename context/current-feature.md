@@ -1,40 +1,39 @@
 # Current Feature
 
-## Feature: Accessibility and privacy subagents
+## Feature: Keyboard and screen reader fixes
 
 **Status:** Done
 
 ### Goal
 
-Two subagents that read the code and report problems, without changing anything: one checks accessibility and one checks privacy. They check EthiChat's own rules, so they can review sign-in when it is built.
+Fix the two keyboard problems found by the accessibility review, and four quick improvements on the same screens, before sign-in is built. The codes match `scan-findings.md`.
 
 ### Requirements
 
-- [x] `.claude/agents/accessibility-reviewer.md` and `.claude/agents/privacy-reviewer.md` exist, and Claude Code can start each one by name
-- [x] Both can only read and search files (`Read`, `Glob` and `Grep`), so they can't edit them
-- [x] Both are told never to open `.env` files (`.env.example` is fine), and never to repeat a secret or personal data they find
-- [x] The accessibility reviewer checks real buttons and labels, names on icon buttons, keyboard use and focus outlines, errors linked to their fields, 4.5:1 text contrast, 44px touch targets, meaning shown by more than colour, and reduced motion
-- [x] The privacy reviewer checks for student data, people's names stored instead of roles, tracking or third-party scripts, form input in logs, secrets in the code, and more data collected or sent than the "How data is used" table in `project-spec.md` allows
-- [x] Each report gives the file, line, problem, who it affects and a fix, with the most serious first
-- [x] Each report says what can't be checked by reading code, such as using a real screen reader
-- [x] Each one finds problems planted in a temporary made-up file, which is then deleted
-- [x] Each one is tried on the real project, and its main findings are checked by hand
+- [x] **A1:** on the start form, the field you are in has a clear outline, with and without an error, and in Chrome's high-contrast simulation
+- [x] **A2:** after "Start review", focus moves to the first question, and the next Tab goes to its answers
+- [x] **A2:** "Review another tool" and "Start a review" are checked too, and fixed if the keyboard loses its place
+- [x] **P1:** the privacy note says what EthiChat keeps, including the role, and asks people not to enter anyone's name, including their own
+- [x] **A4:** when a new red-line question appears, screen readers are given "Red line" along with the question
+- [x] **A5:** the main heading on the results page includes "Review result" as well as the tool's name, and looks the same as now
+- [x] **A8:** the start form says that all fields are required
+- [x] Checked in Chrome by keyboard, at desktop and phone sizes
+- [x] The accessibility reviewer scans the changed files again, and its findings are checked
+- [x] The fixed findings are ticked in `scan-findings.md`
 
 ### Out of scope (later features)
 
-- Fixing what they find, unless Lauren asks for it
-- Running them automatically, for example on every pull request
-- Checks in a browser: these agents only read code
-- Legal advice: the privacy reviewer checks EthiChat's own rules, not whether the school meets the law
+- The other findings in `scan-findings.md`, such as the "Clear this review" button (P2)
+- Changes to the questions, red lines or verdict rules
 
 ### Notes
 
-- `code-scanner` already looks for missing accessibility attributes and exposed secrets. These two go deeper, so some findings may appear in both
-- The `.env` rule in an agent is an instruction, not a block. A deny rule in the project's Claude settings would be stronger
+- The second scan found that the fix for A2 crashed older versions of Safari. Fixed before it went live (A11 in `scan-findings.md`)
+- `FocusOnNavigation` covers every page, including later ones. A page with a changing address, such as `/register/[id]`, may need it wrapped in `Suspense`, because it uses `usePathname`
 - Findings need checking: `code-scanner` once missed two faint focus outlines, and the accessibility reviewer listed a real problem (A2) as only "needs checking"
-- The findings from both real scans are in `scan-findings.md`. Fix A1 and A2 before sign-in, on their own branch
+- The `.env` rule in an agent is an instruction, not a block. A deny rule in the project's Claude settings would be stronger
 - When a second form needs `FieldError`, move it out of the `review/` folder to somewhere shared
-- Not tried yet on the start form: a real screen reader such as VoiceOver, and Safari
+- Not tried yet: a real screen reader such as VoiceOver, and Safari
 - Before sign-in: look at the 4 high-severity `npm audit` warnings. They come from Prisma's command-line tool. Don't run `npm audit fix --force`, because it changes Prisma to version 8
 - Before sign-in: make the website wait for the migration. At the moment both start at the same time, which is safe only while no page uses the database
 - When a page first uses the database, the build on GitHub may need a `DATABASE_URL`, because `prisma.ts` stops without one
@@ -46,10 +45,9 @@ Two subagents that read the code and report problems, without changing anything:
 
 ## Up next
 
-1. Fix the two keyboard problems, A1 and A2 in `scan-findings.md`, before sign-in
-2. The `/research` and `/list-components` skills (Phase 3)
-3. Neon MCP server, development branch only (Phase 3)
-4. Sign-in (Phase 4)
+1. The `/research` and `/list-components` skills (Phase 3)
+2. Neon MCP server, development branch only (Phase 3)
+3. Sign-in (Phase 4)
 
 ---
 
@@ -74,3 +72,4 @@ Two subagents that read the code and report problems, without changing anything:
 - **2026-12-29:** First `code-scanner` scan of the whole project, and its three warnings fixed: the start form is empty after "Review another tool", a damaged saved review shows "No review in progress" instead of crashing (`parseReview`, with tests), and the "View the AI register" link is 44px high. Checked in Chrome. The 11 smaller suggestions are not done.
 - **2027-01-02:** Form validation with Zod done, the first step of Phase 4. The "Start a review" form checks its three fields with `startReviewSchema` (14 tests), shows each error under its field and moves to the first problem. Checked in Chrome, including by keyboard. Also fixed: a long web link no longer makes the page too wide on a phone. Still to do: try it with a real screen reader and in Safari.
 - **2027-01-02:** `accessibility-reviewer` and `privacy-reviewer` agents done (Phase 3). They read the code and report problems, but can't edit files. Each set of instructions found all nine problems planted in a made-up file. The first scans of the real project found nothing critical, and no student data, secrets or tracking. Still to do: fix the two keyboard problems they led to (A1 and A2 in `scan-findings.md`) before sign-in.
+- **2027-01-02:** Keyboard and screen reader fixes done, from the accessibility and privacy reviews. The field you are in has a clear outline, focus moves to the main heading on every page change (`FocusOnNavigation`), and screen readers are given "Red line" and "Review result". The privacy note now covers anyone's name and says the role is kept. A second scan found that one fix crashed older versions of Safari, and it was corrected before going live. Checked in Chrome by keyboard. Still to do: try it with a real screen reader and an older Apple device.

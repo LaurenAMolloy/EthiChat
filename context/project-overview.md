@@ -442,7 +442,7 @@ ethichat/
 │   │   ├── review/               # QuestionCard, AnswerButtons, AdviceBox, ProgressBar
 │   │   ├── results/              # VerdictBanner, RedLinesNotMet, AnswersByValue
 │   │   ├── register/             # RegisterCard, StatusBadge (later)
-│   │   └── layout/               # Header, Footer, LeafDecoration
+│   │   └── layout/               # Header, Footer, LeafDecoration, FocusOnNavigation
 │   ├── data/
 │   │   ├── questions.json
 │   │   └── eval-reviews.json     # example reviews for evals (later)
