@@ -1,5 +1,7 @@
 # Updates the production database after a merge into main.
-# Vercel publishes the website separately.
+# Vercel builds the new website at the same time, but its Deployment Checks
+# setting holds it back until the "Run migrations" job below has passed. That
+# way a new version never goes live before the tables it needs.
 
 name: Update production database
 
@@ -19,6 +21,8 @@ concurrency:
 
 jobs:
   migrate:
+    # Vercel waits for a job with exactly this name. If you rename it, change it
+    # in Vercel's Deployment Checks settings too, or new versions won't go live.
     name: Run migrations
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -26,11 +30,13 @@ jobs:
     environment: production
 
     steps:
+      # Each action is pinned to an exact commit (the long code), because a
+      # version tag such as "v7" can be moved to different code later.
       - name: Download the code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: npm
