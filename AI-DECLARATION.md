@@ -25,6 +25,7 @@ This web app is being developed with the help of Claude (Anthropic, 2026), a gen
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Set up the `code-scanner` agent from Lauren's instructions; added rules about `.env` files, secrets and folders to skip; tested it on two folders and checked its main findings; fixed five of them, with tests, including one verdict rule; updated the project notes | Provided the instructions; authorised the work |
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Scanned the whole project with the `code-scanner` agent; fixed its three warnings (start form, damaged saved reviews, link size), with tests; checked them in a browser; updated the project notes | Asked for the scan; authorised the three fixes |
 | 29 Dec 2026 | Claude Code (Opus 5.6) | Suggested where form validation with Zod fits in the build phases; added Lauren's validation notes to the project notes, with small corrections | Noticed that validation was missing; wrote the validation notes and rules; approved the changes |
+| 2 Jan 2027 | Claude Code (Opus 5.6) | Planned and built form validation with Zod for the "Start a review" form: the rules, error messages and tests; checked it in a browser, including by keyboard; fixed long text making the page too wide on phones; explained the ideas used; updated the project notes | Tested the form manually; approved every step |
 
 ## Reference
 

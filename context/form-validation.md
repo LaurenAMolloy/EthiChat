@@ -2,7 +2,7 @@
 
 ## Overview
 
-Validate every form with Zod. One schema per form, shared by the client (helpful error messages as people type) and the server (the real protection: nothing is saved unless it passes). Build this before any form that saves data.
+Validate every form with Zod. One schema per form, shared by the client (helpful error messages when they submit the form, which then update as they correct each field) and the server (the real protection: nothing is saved unless it passes). Build this before any form that saves data.
 
 **Starts with the form that already exists.** The "Start a review" form (tool name, purpose, reviewed by) was built in Phase 1 without Zod. The first step of Phase 4 is to install Zod, create `src/lib/validation/review.ts` and move that form onto `startReviewSchema`. Until reviews are saved, the schema runs in the browser only; when saving is added in Phase 5, the same schema runs on the server too. Each other schema is built with its own form.
 
@@ -69,7 +69,7 @@ export type StartReviewInput = z.infer<typeof startReviewSchema>;
 
 ## Privacy
 
-- Under every free-text field, show the hint: "Don't include student names or personal details."
+- Every form with free-text fields shows a privacy note asking people not to enter student names or personal data. One note is enough for a short form, if `aria-describedby` links it to every free-text field
 - Keep text limits short; they reduce the chance of personal details being pasted in
 - Never log raw form input to the console or server logs
 
