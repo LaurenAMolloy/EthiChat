@@ -21,13 +21,16 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      # Each action is pinned to an exact commit (the long code), because a
+      # version tag such as "v7" can be moved to different code later.
+
       # Copy the pull request's code onto the fresh computer
       - name: Download the code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The same main version as on Lauren's laptop; "cache" makes installs faster
       - name: Set up Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: npm
