@@ -47,7 +47,10 @@ export function QuestionCard({
 
   return (
     <Panel aria-labelledby="question-heading">
-      <div className="flex flex-wrap gap-2.5 text-sm font-semibold">
+      <div
+        id="question-tags"
+        className="flex flex-wrap gap-2.5 text-sm font-semibold"
+      >
         <span className="rounded-full bg-secondary px-3.5 py-1.5 text-secondary-foreground">
           {question.principle}
         </span>
@@ -59,6 +62,9 @@ export function QuestionCard({
       </div>
       <h1
         id="question-heading"
+        // The tags come before the heading, so screen readers would skip them
+        // when focus moves here. This reads them out after the question.
+        aria-describedby="question-tags"
         ref={headingRef}
         // Lets our code move focus here, without adding a Tab stop.
         tabIndex={-1}

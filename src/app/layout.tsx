@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
+import { FocusOnNavigation } from "@/components/layout/FocusOnNavigation";
 import "./globals.css";
 
 // No `weight` option, so we get the variable font. Our headings use 650,
@@ -23,7 +24,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <FocusOnNavigation />
+      </body>
     </html>
   );
 }
