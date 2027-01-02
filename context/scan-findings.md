@@ -33,8 +33,8 @@ The agent found these by reading the code. The three warnings were then checked 
 
 ### Before later phases
 
-- [ ] **S3. No security headers (before sign-in, Phase 4).** `next.config.ts`. No frame protection, `nosniff` or referrer policy. Low risk while nothing is sent to a server. Fix: add `headers()`.
-- [ ] **S4. GitHub Actions use version tags that can be moved (before sign-in, Phase 4).** `.github/workflows/migrate.yml`, lines 30 and 33; `.github/workflows/ci.yml`, lines 26 and 30. The migration job can use the production database password. Fix: pin each action to an exact commit.
+- [x] **S3. No security headers (before sign-in, Phase 4).** `next.config.ts`. No frame protection, `nosniff` or referrer policy. Low risk while nothing is sent to a server. Fix: add `headers()`. **Fixed on 2 January 2027:** every page sends all three. Checked in Chrome, which refused to show EthiChat inside another page.
+- [x] **S4. GitHub Actions use version tags that can be moved (before sign-in, Phase 4).** `.github/workflows/migrate.yml`, lines 30 and 33; `.github/workflows/ci.yml`, lines 26 and 30. The migration job can use the production database password. Fix: pin each action to an exact commit. **Fixed on 2 January 2027:** `checkout` is pinned to v7.0.1 and `setup-node` to v7.2.0. They no longer update themselves, so check for new versions now and then.
 - [ ] **S11. A register entry and its review could belong to different schools (when saving is built, Phase 5).** `prisma/schema.prisma`, lines 76-81. Fix: check this in the Server Action. Ask Lauren before any schema change.
 
 ### Tidying, no rush

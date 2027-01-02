@@ -28,6 +28,7 @@ This web app is being developed with the help of Claude (Anthropic, 2026), a gen
 | 2 Jan 2027 | Claude Code (Opus 5.6) | Planned and built form validation with Zod for the "Start a review" form: the rules, error messages and tests; checked it in a browser, including by keyboard; fixed long text making the page too wide on phones; explained the ideas used; updated the project notes | Tested the form manually; approved every step |
 | 2 Jan 2027 | Claude Code (Opus 5.6) | Planned and wrote two review agents, for accessibility and privacy; tested each on a temporary file of made-up problems; ran both on the whole project; checked the main findings in the code and in Chrome; saved the findings in the project notes | Approved each step; reviewed the findings |
 | 2 Jan 2027 | Claude Code (Opus 5.6) | Fixed the keyboard and screen reader problems found by the accessibility review, and reworded the privacy note; tested by keyboard in Chrome; a second scan by the accessibility agent found that one fix crashed older versions of Safari, which was then corrected; updated the project notes | Approved each step and the privacy note's wording |
+| 2 Jan 2027 | Claude Code (Opus 5.6) | Planned and made the website safer before sign-in: added security headers, pinned the GitHub Actions to exact versions, and moved two packages used by Prisma to patched versions; explained how to make Vercel wait for the database migrations; tested the pages in Chrome; updated the project notes | Oversees the migrations via Vercel |
 
 ## Reference
 

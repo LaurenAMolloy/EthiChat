@@ -1,43 +1,65 @@
 # Current Feature
 
-## Feature: Keyboard and screen reader fixes
+## Feature: Get ready for sign-in
 
-**Status:** Done
+**Status:** Done, with checks to do at the merge
 
 ### Goal
 
-Fix the two keyboard problems found by the accessibility review, and four quick improvements on the same screens, before sign-in is built. The codes match `scan-findings.md`.
+Close the four safety gaps noted in earlier features before sign-in is built, so that staff accounts go onto a website that updates safely and is better protected. The codes match `scan-findings.md`.
 
 ### Requirements
 
-- [x] **A1:** on the start form, the field you are in has a clear outline, with and without an error, and in Chrome's high-contrast simulation
-- [x] **A2:** after "Start review", focus moves to the first question, and the next Tab goes to its answers
-- [x] **A2:** "Review another tool" and "Start a review" are checked too, and fixed if the keyboard loses its place
-- [x] **P1:** the privacy note says what EthiChat keeps, including the role, and asks people not to enter anyone's name, including their own
-- [x] **A4:** when a new red-line question appears, screen readers are given "Red line" along with the question
-- [x] **A5:** the main heading on the results page includes "Review result" as well as the tool's name, and looks the same as now
-- [x] **A8:** the start form says that all fields are required
-- [x] Checked in Chrome by keyboard, at desktop and phone sizes
-- [x] The accessibility reviewer scans the changed files again, and its findings are checked
-- [x] The fixed findings are ticked in `scan-findings.md`
+**Migration order**
+
+- [ ] A new version of the website goes live only after its migrations have finished on `production`. *Set up in Vercel. Can only be seen working at a merge*
+- [ ] If a migration fails, the new version doesn't go live, and the old one keeps working. *Not tested, because it would mean breaking the real database. Vercel's guide implies it*
+- [x] Preview versions of the website, made from pull requests, never change the `production` database
+
+**Security headers (S3)**
+
+- [x] Every page tells browsers not to show EthiChat inside another website (frame protection), not to guess file types (`nosniff`), and to share less about the page someone came from (referrer policy)
+- [x] The start, questions, results and register pages still work in Chrome, with no new errors in the console
+
+**Pinned GitHub Actions (S4)**
+
+- [x] Every action in `ci.yml` and `migrate.yml` is pinned to an exact commit, with its version in a comment
+- [ ] The checks pass on the pull request. *Can only be seen once it is open*
+
+**Prisma warnings**
+
+- [x] Each `npm audit` warning is looked at, with a plain note of whether it affects EthiChat and why
+- [x] A safe fix is made if there is one. If not, the reason for waiting is written down
+- [x] Prisma stays on version 7
+
+**Records**
+
+- [x] S3 and S4 are ticked in `scan-findings.md`
 
 ### Out of scope (later features)
 
-- The other findings in `scan-findings.md`, such as the "Clear this review" button (P2)
-- Changes to the questions, red lines or verdict rules
+- Sign-in itself, and its database tables
+- Moving to Prisma 8
+- A full Content Security Policy (rules for which scripts can run), which needs its own testing
+- The other findings in `scan-findings.md`
 
 ### Notes
 
-- The second scan found that the fix for A2 crashed older versions of Safari. Fixed before it went live (A11 in `scan-findings.md`)
-- `FocusOnNavigation` covers every page, including later ones. A page with a changing address, such as `/register/[id]`, may need it wrapped in `Suspense`, because it uses `usePathname`
-- Findings need checking: `code-scanner` once missed two faint focus outlines, and the accessibility reviewer listed a real problem (A2) as only "needs checking"
-- The `.env` rule in an agent is an instruction, not a block. A deny rule in the project's Claude settings would be stronger
-- When a second form needs `FieldError`, move it out of the `review/` folder to somewhere shared
-- Not tried yet: a real screen reader such as VoiceOver, and Safari
-- Before sign-in: look at the 4 high-severity `npm audit` warnings. They come from Prisma's command-line tool. Don't run `npm audit fix --force`, because it changes Prisma to version 8
-- Before sign-in: make the website wait for the migration. At the moment both start at the same time, which is safe only while no page uses the database
+- The way chosen for the migration order: Vercel's Deployment Checks wait for the "Run migrations" job on GitHub. The database password stays only in GitHub. Lauren added the check in Vercel on 2 January 2027 (Settings, Build and Deployment), and auto-assign for the production domain is on
+- Vercel has no database settings yet, so previews can't reach any database. When a page first uses the database, add `DATABASE_URL` to Vercel, with the `production` address for Production only
+- To check at the merge: that Vercel waits for "Run migrations", that `ethichat.vercel.app` is held back too, and that the live site sends the security headers
+- While a migration runs, and for a moment after, the old website uses the new tables. So a migration should add things first, and remove or rename them only in a later release
+- If a migration fails, fix it with a new pull request. Don't use "Force Promote" in Vercel, because it skips the check
+- The 4 `npm audit` warnings on 2 January 2027 were two flaws, each counted again for the Prisma packages that use them. `npm audit` now finds none. Neither looked likely to affect EthiChat:
+  - `effect` (a specially written text can freeze the program): only affects programs that check text from strangers with one particular feature. In EthiChat, only Prisma's command-line tool uses it, to read our own settings
+  - `mysql2` (a way to slip commands into a database): only affects MySQL databases with an unusual setting. EthiChat uses PostgreSQL
+- The fix is `overrides` in `package.json`, which makes npm use the patched versions (`effect` 3.22.6 and `mysql2` 3.25.0) while Prisma stays on 7.10.1. Prisma didn't choose these exact versions, so when Prisma is updated, try removing the overrides and run `npm audit` again. Still don't run `npm audit fix --force`, because it changes Prisma to version 8
 - When a page first uses the database, the build on GitHub may need a `DATABASE_URL`, because `prisma.ts` stops without one
-- Still to check: the focus outlines in Windows high-contrast mode
+- `FocusOnNavigation` covers every page, including later ones. A page with a changing address, such as `/register/[id]`, may need it wrapped in `Suspense`, because it uses `usePathname`
+- When a second form needs `FieldError`, move it out of the `review/` folder to somewhere shared
+- Findings from the agents need checking: `code-scanner` once missed two faint focus outlines, and the accessibility reviewer listed a real problem (A2) as only "needs checking"
+- The `.env` rule in an agent is an instruction, not a block. A deny rule in the project's Claude settings would be stronger
+- Not tried yet: a real screen reader such as VoiceOver, Safari, and the focus outlines in Windows high-contrast mode
 - Still to check from `/cleanup`: that `/feature` and `/cleanup` appear in the menu, that `/cleanup` runs its searches without asking after its permissions were narrowed, that it offers a `chore/cleanup` branch on `main`, and that it asks before deleting any file
 - Vercel's Web Analytics and Speed Insights stay off, to match the GDPR rules
 
@@ -73,3 +95,4 @@ Fix the two keyboard problems found by the accessibility review, and four quick 
 - **2027-01-02:** Form validation with Zod done, the first step of Phase 4. The "Start a review" form checks its three fields with `startReviewSchema` (14 tests), shows each error under its field and moves to the first problem. Checked in Chrome, including by keyboard. Also fixed: a long web link no longer makes the page too wide on a phone. Still to do: try it with a real screen reader and in Safari.
 - **2027-01-02:** `accessibility-reviewer` and `privacy-reviewer` agents done (Phase 3). They read the code and report problems, but can't edit files. Each set of instructions found all nine problems planted in a made-up file. The first scans of the real project found nothing critical, and no student data, secrets or tracking. Still to do: fix the two keyboard problems they led to (A1 and A2 in `scan-findings.md`) before sign-in.
 - **2027-01-02:** Keyboard and screen reader fixes done, from the accessibility and privacy reviews. The field you are in has a clear outline, focus moves to the main heading on every page change (`FocusOnNavigation`), and screen readers are given "Red line" and "Review result". The privacy note now covers anyone's name and says the role is kept. A second scan found that one fix crashed older versions of Safari, and it was corrected before going live. Checked in Chrome by keyboard. Still to do: try it with a real screen reader and an older Apple device.
+- **2027-01-02:** "Get ready for sign-in" done: three security headers on every page, GitHub Actions pinned to exact commits, and patched versions of two packages Prisma uses, so `npm audit` finds nothing. Vercel is set to hold back a new version until "Run migrations" passes on GitHub. Checked in Chrome. Still to do: watch the new order work at the merge, and check the headers on the live site.
