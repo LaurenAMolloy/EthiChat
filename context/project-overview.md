@@ -450,7 +450,7 @@ ethichat/
 │   │   ├── verdict.ts            # verdict rules (+ verdict.test.ts)
 │   │   ├── groups.ts             # groups questions by value (+ groups.test.ts)
 │   │   ├── review.ts             # checks a saved review (+ review.test.ts)
-│   │   ├── validation/           # Zod schemas, one file per area (later)
+│   │   ├── validation/           # Zod schemas, one file per area (+ tests)
 │   │   ├── dates.ts              # next review date helpers (later)
 │   │   ├── summary.ts            # AI draft summary (later) + summary.eval.ts
 │   │   ├── prisma.ts
@@ -490,7 +490,7 @@ The phases are explained in `project-spec.md`.
 
 **Phase 4: Sign-in**
 
-12. [ ] Form validation with Zod, starting with the "Start a review" form (see `form-validation.md`)
+12. [x] Form validation with Zod, starting with the "Start a review" form (see `form-validation.md`)
 13. [ ] NextAuth v5 with Google, invitations and roles
 
 **Phase 5: Save, register and dashboard**
@@ -515,4 +515,4 @@ The phases are explained in `project-spec.md`.
 
 ---
 
-_Last updated: December 2026_
+_Last updated: January 2027_
